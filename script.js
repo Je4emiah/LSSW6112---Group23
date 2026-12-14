@@ -1,103 +1,103 @@
 const quizData = [
     {
-        question: "Question 1: Which type of attack tricks users into revealing passwords via fake emails?",
+        question: "Question 1: You receive an SMS claiming your university account will be suspended unless you verify your details via a link. What type of scam is this?",
         options: {
-            A: "DDoS Attack",
-            B: "Phishing",
-            C: "SQL Injection",
-            D: "Brute Force"
-        },
-        answer: "B"
-    },
-    {
-        question: "Question 2: What is the strongest way to protect an online account besides a password?",
-        options: {
-            A: "Using your birthday as a PIN",
-            B: "Clearing browser cookies daily",
-            C: "Two-Factor Authentication (2FA)",
-            D: "Saving passwords in a text file"
-        },
-        answer: "C"
-    },
-    {
-        question: "Question 3: What type of malware locks your files and demands payment to unlock them?",
-        options: {
-            A: "Ransomware",
-            B: "Spyware",
-            C: "Adware",
-            D: "Rootkit"
+            A: "Phishing scam",
+            B: "Investment scam",
+            C: "Love scam",
+            D: "Online shopping scam"
         },
         answer: "A"
     },
     {
-        question: "Question 4: What does the 'S' in HTTPS stand for?",
+        question: "Question 2: Someone offers you RM1,500 to temporarily receive business payments through your bank account. Why is this dangerous?",
         options: {
-            A: "Server",
-            B: "System",
-            C: "Standard",
-            D: "Secure"
-        },
-        answer: "D"
-    },
-    {
-        question: "Question 5: Which practice helps prevent attackers from reading data sent over public Wi-Fi?",
-        options: {
-            A: "Turning up screen brightness",
-            B: "Using a VPN (Virtual Private Network)",
-            C: "Disabling Bluetooth",
-            D: "Using Incognito Mode"
+            A: "Your bank will automatically freeze your account for tax reasons",
+            B: "Your account could be used as a mule account to move illegal or scam money",
+            C: "You cannot receive money from overseas accounts",
+            D: "It only applies to savings accounts opened this year"
         },
         answer: "B"
     },
     {
-        question: "Question 6: What is the primary purpose of a firewall in a computer network?",
+        question: "Question 3: A WhatsApp recruiter promises RM300 daily for liking videos, then asks you to deposit RM100 to unlock a higher-paying task. What red flag is this?",
         options: {
-            A: "To speed up internet download speeds",
-            B: "To monitor and block unauthorized network traffic",
-            C: "To automatically back up local files",
-            D: "To cool down the CPU"
-        },
-        answer: "B"
-    },
-    {
-        question: "Question 7: Which type of malware disguises itself as legitimate or useful software?",
-        options: {
-            A: "Trojan Horse",
-            B: "Worm",
-            C: "Adware",
-            D: "Botnet"
-        },
-        answer: "A"
-    },
-    {
-        question: "Question 8: Manipulating people into giving up confidential information is known as what?",
-        options: {
-            A: "Packet Sniffing",
-            B: "Port Scanning",
-            C: "Social Engineering",
-            D: "Data Mining"
+            A: "A legitimate part-time job with a training fee refund",
+            B: "A standard remote internship onboarding step",
+            C: "A part-time job scam asking for upfront money to earn easy payouts",
+            D: "A normal bank verification deposit"
         },
         answer: "C"
     },
     {
-        question: "Question 9: Why is it important to install software updates and security patches promptly?",
+        question: "Question 4: You see an online seller advertising an iPhone at an unusually low price and asking for an immediate bank transfer. What should you do first?",
         options: {
-            A: "To increase device battery capacity",
-            B: "To clear browser cookies automatically",
-            C: "To free up hard drive space",
-            D: "To fix known security vulnerabilities"
+            A: "Transfer the money right away before stock runs out",
+            B: "Send your IC photo to prove you are a serious buyer",
+            C: "Share your banking OTP to speed up payment",
+            D: "Verify the seller's legitimacy before paying, as unusually cheap deals can be online shopping scams"
         },
         answer: "D"
     },
     {
-        question: "Question 10: Which of the following is considered the safest password practice?",
+        question: "Question 5: An online investment group promises guaranteed 30% returns in seven days, then asks for extra fees to withdraw profits. What is this?",
         options: {
-            A: "Using the same strong password for every account",
-            B: "Using a unique, complex passphrase for each account",
-            C: "Writing passwords on a sticky note on your monitor",
-            D: "Changing only one number at the end of an old password"
+            A: "A normal brokerage service charge",
+            B: "An investment scam using unrealistic returns and withdrawal fees",
+            C: "A standard bank transfer fee",
+            D: "A phishing email"
         },
         answer: "B"
+    },
+    {
+        question: "Question 6: Someone you met online builds a close relationship while claiming to work overseas, then suddenly asks for money due to an emergency. What scam is this?",
+        options: {
+            A: "Love scam",
+            B: "Mule account scam",
+            C: "Part-time job scam",
+            D: "Online shopping scam"
+        },
+        answer: "A"
+    },
+    {
+        question: "Question 7: Which of the following should you NEVER share, even if someone claims to represent your bank?",
+        options: {
+            A: "Your preferred language for SMS alerts",
+            B: "The public customer service phone number",
+            C: "Your OTP, PIN, password, or banking credentials",
+            D: "The name of your university"
+        },
+        answer: "C"
+    },
+    {
+        question: "Question 8: If you accidentally clicked a phishing link and entered your login details, what should you do right away?",
+        options: {
+            A: "Reply to the message asking if it was real",
+            B: "Stop interacting with the site, change your password immediately, and enable Multi-Factor Authentication (MFA)",
+            C: "Wait a week to see if anything happens",
+            D: "Post your IC number publicly to warn others"
+        },
+        answer: "B"
+    },
+    {
+        question: "Question 9: If you transferred money to a scammer, which hotline in Malaysia can you call alongside contacting your bank and lodging a police report?",
+        options: {
+            A: "The National Scam Response Centre (NSRC) at 997",
+            B: "Directory assistance at 103",
+            C: "Weather forecast line at 133",
+            D: "A random social media seller"
+        },
+        answer: "A"
+    },
+    {
+        question: "Question 10: Which list can you check to verify suspicious investment operators in Malaysia?",
+        options: {
+            A: "The Securities Commission Malaysia's Investor Alert List",
+            B: "A public comment thread on a promotional post",
+            C: "The sender's display name on messaging apps",
+            D: "An unverified group chat link"
+        },
+        answer: "A"
     }
 ];
 
