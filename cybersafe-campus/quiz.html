@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Quiz | CyberSafe Campus</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" href="../index.html" aria-label="Go to home">
+                <img class="brand-logo" src="../logo.png" alt="CyberSafe Campus logo">
+                <span class="brand-name">CyberSafe Campus</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="../section_about/index.html">About</a>
+                <a href="../section_threat/index.html">Threats</a>
+                <a href="../section_tips/index.html">Tips</a>
+                <a href="index.html" class="active">Quiz</a>
+                <a href="../section_what2do/index.html">What2Do</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section-quiz section-block" id="quiz">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Cybersecurity Quiz</h2>
+                    <p class="subtitle">Test what you know and learn what you missed.</p>
+                </div>
+
+                <div class="quiz-shell">
+                    <div class="quiz-cards">
+                        <div class="question-card">
+                            <h3 id="questionTitle">Loading question...</h3>
+                        </div>
+
+                        <div class="options-group" id="optionsGroup"></div>
+
+                        <div id="scoreDisplay" class="score-banner"></div>
+
+                        <div class="command-bar">
+                            <div class="step-progress" id="progressBar">
+                                <span id="stepText">1 / 10</span>
+                            </div>
+
+                            <div class="buttons-group">
+                                <button id="backBtn" type="button">Back</button>
+                                <button id="nextBtn" type="button">Next</button>
+                                <button id="resetBtn" type="button">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img class="brand-logo small" src="../logo.png" alt="CyberSafe Campus logo">
+                <div>
+                    <p class="footer-name">CyberSafe Campus</p>
+                    <p class="footer-note">Stay Smart, Stay Secure.</p>
+                </div>
+            </div>
+            <p class="footer-copy">&copy; 2026 CyberSafe Campus. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>
