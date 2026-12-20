@@ -1,0 +1,19 @@
+# Ignore environment variables and secrets
+.env
+
+# Ignore dependency folders
+node_modules/
+__pycache__/
+venv/
+
+# Ignore compiled binaries and build outputs
+*.exe
+*.out
+dist/
+
+# Ignore OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+cybersafe-campus/assets/
+AGENTS.md
