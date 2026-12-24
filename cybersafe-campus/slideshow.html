@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSafe Campus - News</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/slideshow.css">
+</head>
+<body>
+    
+    <!-- News Carousel Section -->
+    <section id="news-section">
+        <div class="news-container">
+            <!-- Section Header -->
+            <div class="section-header">
+                <h1>News</h1>
+                <p>For Cybersecurity Incidents</p>
+            </div>
+
+            <!-- Carousel Wrapper with Left/Right Arrows -->
+            <div class="carousel-wrapper">
+                <button class="arrow-btn prev-btn" id="prevBtn" aria-label="Previous Slide">&#10094;</button>
+
+                <!-- Main News Card -->
+                <div class="news-card" id="newsCard">
+                    <div class="news-image-box">
+                        <img id="newsImg" src="mmu-alert.png" alt="Cybersecurity Incident Poster">
+                    </div>
+
+                    <div class="news-content">
+                        <div class="news-meta" id="newsMeta">CAMPUS ALERT • 15 DEC 2026</div>
+                        <h2 class="news-title" id="newsTitle">Fake MMU Website Alert:<br>Beware of "mmustudenthub.my"</h2>
+                        <p class="news-desc" id="newsDesc">
+                            MMU issued an official warning against an unauthorised website (mmustudenthub.my) posting fake 2027 academic calendars and student tools. Never enter your student ID, password, or personal details on unverified sites—always rely only on www.mmu.edu.my.
+                        </p>
+                        <div class="news-footer">
+                            <a href="https://mmu.edu.my" target="_blank" class="learn-more-btn" id="learnMoreBtn">LEARN MORE</a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="arrow-btn next-btn" id="nextBtn" aria-label="Next Slide">&#10095;</button>
+            </div>
+
+            <!-- Pagination Dots -->
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+
+    <script src="js/slideshow.js"></script>
+</body>
+</html>
