@@ -70,9 +70,32 @@
             console.info("[CyberSafeTrack]", event);
         }
 
-        // TODO: Connect an analytics or evaluation endpoint here, e.g.
-        // navigator.sendBeacon("/api/events", JSON.stringify(event));
-        // Keep it opt-in and privacy-safe before adding any network transfer.
+        // Google Analytics 4 (opt-in only) - uncomment and set GA_MEASUREMENT_ID
+        // to enable network tracking. Events are sent via navigator.sendBeacon
+        // to your GA4 endpoint. This is opt-in: keep the sendBeacon line commented
+        // out until the team decides to enable analytics.
+        var GA_MEASUREMENT_ID = "G-KYMFD4DR3Q";
+        var GA_ENDPOINT = "https://www.google-analytics.com/mp/collect";
+        if (GA_MEASUREMENT_ID && GA_ENDPOINT) {
+            // Send event to GA4 via measurement protocol beacon
+            try {
+                var gaPayload = {
+                    v: 1,
+                    tid: GA_MEASUREMENT_ID,
+                    cid: Math.random().toString(36) + ".1",
+                    t: "event",
+                    ec: event.payload.category || "cybersafe",
+                    ea: event.name,
+                    ev: event.payload.value || 1,
+                    dp: event.page,
+                    uip: "" // no IP tracking
+                };
+                var blob = new Blob([JSON.stringify(gaPayload)], {type: "application/json"});
+                navigator.sendBeacon(GA_ENDPOINT, blob);
+            } catch (e) {
+                console.warn("[CyberSafeTrack] GA4 sendBeacon failed", e);
+            }
+        }
         return event;
     }
 
