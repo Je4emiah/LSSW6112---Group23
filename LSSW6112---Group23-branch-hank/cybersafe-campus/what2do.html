@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What To Do | CyberSafe Campus</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .section-what2do { padding-bottom: 24px; }
+        .scenario-list { max-width: 850px; margin: 2rem auto 0; display: grid; gap: 1rem; }
+        .scenario-list details { background: var(--card-bg); color: #ffffff; border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; }
+        .scenario-list summary { cursor: pointer; padding: 1.2rem 1.4rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; }
+        .scenario-list summary span { color: var(--text-muted); }
+        .scenario-list details[open] summary { border-bottom: 1px solid var(--card-border); }
+        .scenario-content { padding: 1.2rem 1.4rem; line-height: 1.6; }
+        .scenario-content ol { padding-left: 1.75rem; margin: 0; }
+        .scenario-content li { margin-bottom: .7rem; padding-left: .25rem; }
+        .scenario-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+        .scenario-tools a, .scenario-tools span { background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: .35rem .8rem; }
+    </style>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.google-analytics.com/analytics.js"></script>
+</head>
+
+<body>
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" href="index.html" aria-label="Go to home">
+                <img class="brand-logo" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
+                <span class="brand-name">CyberSafe Campus</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="threats.html">Threats</a>
+                <a href="tips.html">Tips</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="what2do.html" class="active">What2Do</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section-what2do section-block" id="what2do">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Pick a scenario to expand the solution</h2>
+                    <p class="subtitle">Scenario solutions · One open at a time</p>
+                </div>
+
+                <div class="scenario-list">
+                    <details name="scenario" open>
+                        <summary><strong>Clicked a link / Fake reward</strong><span>Check the link &amp; lock your account</span></summary>
+                        <div class="scenario-content"><ol>
+                            <li>Do not log in. Check the suspicious link with VirusTotal or the domain with Scamadviser. Avoid submitting links containing private information.</li>
+                            <li>Close the page and change your password if you entered it.</li>
+                            <li>Turn on multi-factor authentication (MFA) for your account.</li>
+                        </ol><div class="scenario-tools"><a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a><a href="https://www.scamadviser.com/" target="_blank" rel="noopener noreferrer">Scamadviser</a></div></div>
+                    </details>
+                    <details name="scenario">
+                        <summary><strong>Sent money / Job task</strong><span>Report quickly &amp; keep evidence</span></summary>
+                        <div class="scenario-content"><ol>
+                            <li>Call your bank and NSRC 997 immediately.</li>
+                            <li>Look up the bank account or phone number on Semak Mule CCID for prior reports.</li>
+                            <li>Save chat screenshots and payment receipts as evidence.</li>
+                        </ol><div class="scenario-tools"><a href="https://semakmule.rmp.gov.my/" target="_blank" rel="noopener noreferrer">Semak Mule CCID</a><a href="tel:997">NSRC 997</a><span>ABM Money Mule video</span></div></div>
+                    </details>
+                    <details name="scenario">
+                        <summary><strong>Account or email exposed</strong><span>Check breaches &amp; tighten habits</span></summary>
+                        <div class="scenario-content"><ol>
+                            <li>Check your email on Have I Been Pwned for known data breaches.</li>
+                            <li>Log out of active sessions and use unique passwords and MFA.</li>
+                            <li>Review security habits and watch a protection video for more guidance.</li>
+                        </ol><div class="scenario-tools"><a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a><span>2-Min Protection Video</span></div></div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <div class="emergency-banner" id="resources">
+            <div class="banner-text">
+                <h4>Resources</h4>
+                <p>
+                    <a href="https://www.rmp.gov.my/faq" target="_blank" rel="noopener noreferrer">https://www.rmp.gov.my/faq</a><br>
+                    <a href="https://www.kwsp.gov.my/en/w/article/common-scams-in-malaysia" target="_blank" rel="noopener noreferrer">https://www.kwsp.gov.my/en/w/article/common-scams-in-malaysia</a><br>
+                    <a href="https://www.bnm.gov.my/financial-consumers/scams-and-fraud/" target="_blank" rel="noopener noreferrer">https://www.bnm.gov.my/financial-consumers/scams-and-fraud/</a><br>
+                    <a href="https://www.cisa.gov/cybersecurity-awareness-month" target="_blank" rel="noopener noreferrer">https://www.cisa.gov/cybersecurity-awareness-month</a><br>
+                    <a href="https://www.malaysia.gov.my/en/categories/safety-community-and-law--order/cybersecurity/nsrc-997-hotline" target="_blank" rel="noopener noreferrer">https://www.malaysia.gov.my/en/categories/safety-community-and-law--order/cybersecurity/nsrc-997-hotline</a><br>
+                    <a href="https://www.sc.com.my/investor-empowerment/scam" target="_blank" rel="noopener noreferrer">https://www.sc.com.my/investor-empowerment/scam</a>
+                </p>
+            </div>
+            <div class="banner-actions">
+                <a href="#what2do" class="btn-primary">Action Steps</a>
+                <a href="quiz.html" class="btn-secondary">Take Quiz</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img class="brand-logo small" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
+                <div>
+                    <p class="footer-name">CyberSafe Campus</p>
+                    <p class="footer-note">Stay Smart, Stay Secure.</p>
+                </div>
+            </div>
+            <p class="footer-copy">&copy; 2026 CyberSafe Campus. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/tracking.js"></script>
+    <script src="js/content-data.js"></script>
+    <script src="js/layout.js"></script>
+</body>
+
+</html>
