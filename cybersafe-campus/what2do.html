@@ -6,6 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>What To Do | CyberSafe Campus</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .section-what2do { padding-bottom: 24px; }
+        .scenario-list { max-width: 850px; margin: 2rem auto 0; display: grid; gap: 1rem; }
+        .scenario-list details { background: var(--card-bg); color: #ffffff; border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; }
+        .scenario-list summary { cursor: pointer; padding: 1.2rem 1.4rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; }
+        .scenario-list summary span { color: var(--text-muted); }
+        .scenario-list details[open] summary { border-bottom: 1px solid var(--card-border); }
+        .scenario-content { padding: 1.2rem 1.4rem; line-height: 1.6; }
+        .scenario-content ol { padding-left: 1.75rem; margin: 0; }
+        .scenario-content li { margin-bottom: .7rem; padding-left: .25rem; }
+        .scenario-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+        .scenario-tools a, .scenario-tools span { background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: .35rem .8rem; }
+    </style>
     <!-- Google Analytics 4 -->
     <script async src="https://www.google-analytics.com/analytics.js"></script>
 </head>
@@ -33,159 +46,49 @@
         <section class="section-what2do section-block" id="what2do">
             <div class="container">
                 <div class="section-header">
-                    <h2>What To Do If I...</h2>
-                    <p class="subtitle">Quick steps to take when something goes wrong online.</p>
+                    <h2>Pick a scenario to expand the solution</h2>
+                    <p class="subtitle">Scenario solutions · One open at a time</p>
                 </div>
 
-                <div class="cards-grid">
-                    <article class="card">
-                        <div class="card-top">
-                            <div class="icon-circle"></div>
-                            <div>
-                                <span class="card-tag">Action Guide</span>
-                                <h3>Clicked a Phishing Link?</h3>
-                            </div>
-                        </div>
-                        <ol class="action-list">
-                            <li>
-                                <span class="step-num">1</span>
-                                <p>Stop interacting with the suspicious website.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">2</span>
-                                <p>Do not enter additional personal or banking information.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">3</span>
-                                <p>Change your password immediately if you entered your login credentials.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">4</span>
-                                <p>Enable Multi-Factor Authentication (MFA).</p>
-                            </li>
-                            <li>
-                                <span class="step-num">5</span>
-                                <p>Contact your bank immediately if banking information was exposed.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">6</span>
-                                <p>Report the suspicious message to the relevant organisation.</p>
-                            </li>
-                        </ol>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-top">
-                            <div class="icon-circle"></div>
-                            <div>
-                                <span class="card-tag">Action Guide</span>
-                                <h3>Transferred Money to a Scammer?</h3>
-                            </div>
-                        </div>
-                        <ol class="action-list">
-                            <li>
-                                <span class="step-num">1</span>
-                                <p>Contact your bank immediately.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">2</span>
-                                <p>Call the National Scam Response Centre (NSRC) at 997.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">3</span>
-                                <p>Provide details of the fraudulent transaction.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">4</span>
-                                <p>Keep screenshots, receipts and conversations as evidence.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">5</span>
-                                <p>Lodge a police report.</p>
-                            </li>
-                        </ol>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-top">
-                            <div class="icon-circle"></div>
-                            <div>
-                                <span class="card-tag">Action Guide</span>
-                                <h3>Someone Is Using My Bank Account?</h3>
-                            </div>
-                        </div>
-                        <ol class="action-list">
-                            <li>
-                                <span class="step-num">1</span>
-                                <p>Stop all transactions involving the suspicious individual.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">2</span>
-                                <p>Contact your bank immediately.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">3</span>
-                                <p>Inform the bank that your account may have been compromised or misused.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">3</span>
-                                <p>Preserve relevant conversations and transaction records.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">4</span>
-                                <p>Cooperate with the authorities if an investigation is initiated.</p>
-                            </li>
-                        </ol>
-                    </article>
-
-                    <article class="card">
-                        <div class="card-top">
-                            <div class="icon-circle"></div>
-                            <div>
-                                <span class="card-tag">Action Guide</span>
-                                <h3>Encounter a Suspicious Investment or Job Offer?</h3>
-                            </div>
-                        </div>
-                        <ol class="action-list">
-                            <li>
-                                <span class="step-num">1</span>
-                                <p>Stop communicating with the suspicious recruiter or investment promoter.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">2</span>
-                                <p>Do not transfer money or provide banking credentials.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">3</span>
-                                <p>Verify the company through official sources.</p>
-                            </li>
-                            <li>
-                                <span class="step-num">4</span>
-                                <p>
-                                    Check the Securities Commission Malaysia's Investor Alert List for suspicious
-                                    investment operators.
-                                </p>
-                            </li>
-                            <li>
-                                <span class="step-num">5</span>
-                                <p>Report suspected scams to the relevant authorities.</p>
-                            </li>
-                        </ol>
-                    </article>
+                <div class="scenario-list">
+                    <details name="scenario" open>
+                        <summary><strong>Clicked a link / Fake reward</strong><span>Check the link &amp; lock your account</span></summary>
+                        <div class="scenario-content"><ol>
+                            <li>Do not log in. Check the suspicious link with VirusTotal or the domain with Scamadviser. Avoid submitting links containing private information.</li>
+                            <li>Close the page and change your password if you entered it.</li>
+                            <li>Turn on multi-factor authentication (MFA) for your account.</li>
+                        </ol><div class="scenario-tools"><a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a><a href="https://www.scamadviser.com/" target="_blank" rel="noopener noreferrer">Scamadviser</a></div></div>
+                    </details>
+                    <details name="scenario">
+                        <summary><strong>Sent money / Job task</strong><span>Report quickly &amp; keep evidence</span></summary>
+                        <div class="scenario-content"><ol>
+                            <li>Call your bank and NSRC 997 immediately.</li>
+                            <li>Look up the bank account or phone number on Semak Mule CCID for prior reports.</li>
+                            <li>Save chat screenshots and payment receipts as evidence.</li>
+                        </ol><div class="scenario-tools"><a href="https://semakmule.rmp.gov.my/" target="_blank" rel="noopener noreferrer">Semak Mule CCID</a><a href="tel:997">NSRC 997</a><a href="https://www.youtube.com/shorts/XbtVkaOJkAQ" target="_blank" rel="noopener noreferrer">ABM Money Mule video</a></div></div>
+                    </details>
+                    <details name="scenario">
+                        <summary><strong>Account or email exposed</strong><span>Check breaches &amp; tighten habits</span></summary>
+                        <div class="scenario-content"><ol>
+                            <li>Check your email on Have I Been Pwned for known data breaches.</li>
+                            <li>Log out of active sessions and use unique passwords and MFA.</li>
+                            <li>Review security habits and watch a protection video for more guidance.</li>
+                        </ol><div class="scenario-tools"><a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a><a href="https://youtu.be/1m7eaIDXC5s" target="_blank" rel="noopener noreferrer">2-Min Protection Video</a></div></div>
+                    </details>
                 </div>
             </div>
         </section>
 
         <div class="emergency-banner" id="resources">
             <div class="banner-text">
-                <h4>Resources</h4>
+                <h4>More useful information:</h4>
                 <p>
-                    <a href="https://www.rmp.gov.my/faq" target="_blank" rel="noopener noreferrer">https://www.rmp.gov.my/faq</a><br>
-                    <a href="https://www.kwsp.gov.my/en/w/article/common-scams-in-malaysia" target="_blank" rel="noopener noreferrer">https://www.kwsp.gov.my/en/w/article/common-scams-in-malaysia</a><br>
-                    <a href="https://www.bnm.gov.my/financial-consumers/scams-and-fraud/" target="_blank" rel="noopener noreferrer">https://www.bnm.gov.my/financial-consumers/scams-and-fraud/</a><br>
-                    <a href="https://www.cisa.gov/cybersecurity-awareness-month" target="_blank" rel="noopener noreferrer">https://www.cisa.gov/cybersecurity-awareness-month</a><br>
-                    <a href="https://www.malaysia.gov.my/en/categories/safety-community-and-law--order/cybersecurity/nsrc-997-hotline" target="_blank" rel="noopener noreferrer">https://www.malaysia.gov.my/en/categories/safety-community-and-law--order/cybersecurity/nsrc-997-hotline</a><br>
-                    <a href="https://www.sc.com.my/investor-empowerment/scam" target="_blank" rel="noopener noreferrer">https://www.sc.com.my/investor-empowerment/scam</a>
+                    <a href="https://www.rmp.gov.my/faq" target="_blank" rel="noopener noreferrer">Official RMP FAQ</a><br>
+                    <a href="https://www.kwsp.gov.my/en/w/article/common-scams-in-malaysia" target="_blank" rel="noopener noreferrer">Type of Common Scams in Malaysia</a><br>
+                    <a href="https://www.bnm.gov.my/financial-consumers/scams-and-fraud/" target="_blank" rel="noopener noreferrer">Examples for scams and fraud</a><br>
+                    <a href="https://www.cisa.gov/cybersecurity-awareness-month" target="_blank" rel="noopener noreferrer">Cybersecurity Awareness Month</a><br>
+                    <a href="https://www.malaysia.gov.my/en/categories/safety-community-and-law--order/cybersecurity/nsrc-997-hotline" target="_blank" rel="noopener noreferrer">NSRC 997 Hotline</a><br>
+                    <a href="https://www.sc.com.my/investor-empowerment/scam" target="_blank" rel="noopener noreferrer">Scam Information</a>
                 </p>
             </div>
             <div class="banner-actions">
