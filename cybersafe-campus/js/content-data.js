@@ -8,7 +8,7 @@
  * dynamically (or reuse the content in the quiz, a dashboard, etc.).
  *
  * Schemas
- *   THREAT_ITEMS[]       { id, title, pattern, quote, action, image, alt }
+ *   THREAT_ITEMS[]       { id, title, pattern, quote, image, alt }
  *   SAFETY_TIPS[]        { id, title, detail }
  *   ACTION_GUIDES[]      { id, tag, title, steps[] }
  *   OFFICIAL_RESOURCES[] { id, label, url }
@@ -27,7 +27,6 @@ const THREAT_ITEMS = [
         title: "Phishing Scams",
         pattern: "Scammers impersonate universities or banks using urgent threats to steal login credentials.",
         quote: "\"URGENT: Your student portal expires today. Verify your password immediately at mmu-login-check.com.\"",
-        action: "Never tap suspicious links; verify alerts directly through official websites or apps.",
         image: "assets/images/whatsapp-phishing.jpg",
         alt: "WhatsApp phishing scam message impersonating university support with a fake student portal verification link"
     },
@@ -36,7 +35,6 @@ const THREAT_ITEMS = [
         title: "Mule Account Scams",
         pattern: "Criminals pay students to rent bank accounts for moving stolen scam funds.",
         quote: "\"Earn RM1,500 fast! Just lend your bank account three days for business payments.\"",
-        action: "Never lend or rent your bank account, ATM card, or banking access.",
         image: "assets/images/whatsapp-mule-account.jpg",
         alt: "WhatsApp mule account scam message offering RM1,500 to borrow a student bank account"
     },
@@ -45,7 +43,6 @@ const THREAT_ITEMS = [
         title: "Part-Time Job Scams",
         pattern: "Fake recruiters promise easy daily payouts, then demand upfront deposits to unlock tasks.",
         quote: "\"Get RM300 daily liking TikTok videos! Deposit RM100 now to unlock VIP tasks.\"",
-        action: "Reject any job asking you to pay first; verify employers officially.",
         image: "assets/images/whatsapp-job-scam.jpg",
         alt: "WhatsApp part-time job scam message promising RM300 daily and asking for a RM100 deposit"
     },
@@ -54,7 +51,6 @@ const THREAT_ITEMS = [
         title: "Online Shopping Scams",
         pattern: "Bogus social media sellers advertise steep discounts and push instant direct bank transfers.",
         quote: "\"Brand-new iPhone RM1,200 today only! Transfer via DuitNow now to reserve—no COD.\"",
-        action: "Check sellers on Semak Mule and pay only through protected marketplace checkouts.",
         image: "assets/images/whatsapp-shopping-scam.jpg",
         alt: "WhatsApp online shopping scam chat pushing an urgent DuitNow transfer for a discounted iPhone"
     },
@@ -63,7 +59,6 @@ const THREAT_ITEMS = [
         title: "Investment Scams",
         pattern: "Fraudulent chat groups promise guaranteed high returns, then charge fake fees before withdrawals.",
         quote: "\"Guaranteed 30% profit in seven days! Pay RM200 clearance fee now to withdraw.\"",
-        action: "Check operators on Securities Commission's Investor Alert List before investing any money.",
         image: "assets/images/whatsapp-investment-scam.jpg",
         alt: "WhatsApp investment group scam message promising 30 percent weekly profit and demanding a withdrawal fee"
     },
@@ -72,7 +67,6 @@ const THREAT_ITEMS = [
         title: "Love Scams",
         pattern: "Scammers build fast online romance using fake profiles, then invent urgent cash emergencies.",
         quote: "\"I'm stuck overseas and my card failed—please transfer RM800 urgently for hospital bills.\"",
-        action: "Never transfer money to someone you have never met in person.",
         image: "assets/images/whatsapp-love-scam.jpg",
         alt: "WhatsApp love scam message claiming an overseas emergency and requesting an urgent RM800 transfer"
     }
