@@ -108,29 +108,82 @@
     }
 
     /**
-     * Optional hook for rendering a shared nav/footer from one place.
-     *
-     * TODO: if the team decides to stop duplicating header/footer markup in
-     * every HTML file, build the shared markup here and mount it into
-     * `[data-shared-header]` / `[data-shared-footer]` containers. Until then
-     * this intentionally does nothing so the static HTML keeps working.
+     * Shared nav HTML used as fallback when fetch() is not available
+     * (e.g., opening HTML files directly with file:// protocol).
      */
-    function mountSharedLayout() {
-        // Intentionally empty: pages currently ship static header/footer markup.
+    var FALLBACK_NAV_HTML = [
+        '<nav class="site-nav" role="navigation">',
+        '    <div class="nav-inner">',
+        '        <a class="brand" href="index.html" aria-label="Go to home">',
+        '            <img class="brand-logo" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">',
+        '            <span class="brand-name">CyberSafe Campus</span>',
+        '        </a>',
+        '',
+        '        <ul class="nav-links" role="menu">',
+        '            <li><a href="index.html" data-track="nav_click">Home</a></li>',
+        '            <li><a href="about.html" data-track="nav_click">About</a></li>',
+        '            <li><a href="threats.html" data-track="nav_click">Threats</a></li>',
+        '            <li><a href="resources.html" data-track="nav_click">Resources</a></li>',
+        '            <li><a href="solution.html" data-track="nav_click">Solution</a></li>',
+        '            <li><a href="quick-quiz.html" data-track="nav_click">Quick Quiz</a></li>',
+        '            <li><a href="result.html" data-track="nav_click">Result</a></li>',
+        '            <li><a href="connect.html" data-track="nav_click">Connect</a></li>',
+        '        </ul>',
+        '    </div>',
+        '</nav>'
+    ].join("\n");
+
+    /**
+     * Optional hook for rendering a shared nav from one place.
+     * Tries fetch() first (Live Server), falls back to inline HTML for
+     * direct file:// access. Keeps all pages in sync.
+     */
+    async function mountSharedLayout() {
+        var containers = document.querySelectorAll("[data-shared-nav]");
+        if (!containers.length) {
+            return;
+        }
+
+        var navHtml = null;
+
+        // Try fetch() first (works with Live Server / HTTP)
+        try {
+            var response = await fetch("components/nav.html");
+            if (response.ok) {
+                navHtml = await response.text();
+            }
+        } catch (error) {
+            // fetch() blocked (e.g., file:// protocol) — fall through to fallback
+        }
+
+        // Fallback: use inline HTML
+        if (!navHtml) {
+            navHtml = FALLBACK_NAV_HTML;
+        }
+
+        containers.forEach(function (container) {
+            container.innerHTML = navHtml;
+        });
+
+        // Re-run active-link marking after injection
+        markActiveNavLink();
+        markScrollableNav();
     }
 
     /**
      * Run all layout helpers. Safe to call more than once.
      */
-    function initLayout() {
+    async function initLayout() {
         markActiveNavLink();
         markScrollableNav();
         updateFooterYear();
-        mountSharedLayout();
+        await mountSharedLayout();
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initLayout, { once: true });
+        document.addEventListener("DOMContentLoaded", function () {
+            initLayout();
+        }, { once: true });
     } else {
         initLayout();
     }
@@ -142,3 +195,48 @@
         initLayout: initLayout
     };
 })();
+
+/**
+ * Threat accordion toggle logic - ensures only one threat card is open at a time.
+ * Runs automatically on pages containing .threat-accordion.
+ */
+(function () {
+    "use strict";
+
+    var cards = document.querySelectorAll(".threat-accordion details");
+    if (!cards.length) return;
+
+    cards.forEach(function (card) {
+        card.addEventListener("toggle", function () {
+            if (card.open) {
+                cards.forEach(function (other) {
+                    if (other !== card) {
+                        other.open = false;
+                    }
+                });
+            }
+        });
+    });
+
+    // Reveal scam-shot images when they load
+    document.querySelectorAll(".scam-shot img[src]").forEach(function (img) {
+        function reveal() {
+            if (img.naturalWidth > 0) {
+                img.closest(".scam-shot").classList.add("has-image");
+            }
+        }
+        if (img.complete) {
+            reveal();
+        } else {
+            img.addEventListener("load", reveal, { once: true });
+        }
+    });
+})();
+
+/**
+ * Landing-page specific init - minimal, no heavy observers.
+ */
+function initLandingPage() {
+    // Minimal init - just ensure nav is marked correctly on landing page.
+    // No heavy observers or animations that cause lag.
+}

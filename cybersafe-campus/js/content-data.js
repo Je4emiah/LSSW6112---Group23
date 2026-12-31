@@ -8,7 +8,7 @@
  * dynamically (or reuse the content in the quiz, a dashboard, etc.).
  *
  * Schemas
- *   THREAT_ITEMS[]       { id, title, description, example }
+ *   THREAT_ITEMS[]       { id, title, pattern, quote, image, alt }
  *   SAFETY_TIPS[]        { id, title, detail }
  *   ACTION_GUIDES[]      { id, tag, title, steps[] }
  *   OFFICIAL_RESOURCES[] { id, label, url }
@@ -25,38 +25,50 @@ const THREAT_ITEMS = [
     {
         id: "phishing",
         title: "Phishing Scams",
-        description: "Phishing is a cyberattack where scammers impersonate legitimate organisations, universities, banks, or individuals to trick victims into revealing sensitive information.",
-        example: "You receive an SMS claiming that your university account will be suspended unless you click a link and verify your student information."
+        pattern: "Scammers impersonate universities or banks using urgent threats to steal login credentials.",
+        quote: "\"URGENT: Your student portal expires today. Verify your password immediately at mmu-login-check.com.\"",
+        image: "assets/images/whatsapp-phishing.jpg",
+        alt: "WhatsApp phishing scam message impersonating university support with a fake student portal verification link"
     },
     {
         id: "mule-accounts",
         title: "Mule Account Scams",
-        description: "A mule account scam occurs when criminals use another person's bank account to receive, transfer or withdraw money obtained through illegal activities.",
-        example: "Someone offers you RM1,500 to lend them your bank account for a few days. In reality, your account could be used to transfer money obtained from scam victims."
+        pattern: "Criminals pay students to rent bank accounts for moving stolen scam funds.",
+        quote: "\"Earn RM1,500 fast! Just lend your bank account three days for business payments.\"",
+        image: "assets/images/whatsapp-mule-account.jpg",
+        alt: "WhatsApp mule account scam message offering RM1,500 to borrow a student bank account"
     },
     {
         id: "part-time-jobs",
         title: "Part-Time Job Scams",
-        description: "Part-time job scams involve fake employment opportunities that promise easy money through simple online tasks such as liking videos, sharing posts or completing online purchases.",
-        example: "You receive a WhatsApp message offering RM300 daily for liking TikTok videos. After several tasks, the recruiter asks you to deposit RM100 to unlock a higher-paying task."
+        pattern: "Fake recruiters promise easy daily payouts, then demand upfront deposits to unlock tasks.",
+        quote: "\"Get RM300 daily liking TikTok videos! Deposit RM100 now to unlock VIP tasks.\"",
+        image: "assets/images/whatsapp-job-scam.jpg",
+        alt: "WhatsApp part-time job scam message promising RM300 daily and asking for a RM100 deposit"
     },
     {
         id: "online-shopping",
         title: "Online Shopping Scams",
-        description: "Online shopping scams involve fraudulent sellers or websites that trick customers into paying for products or services that may never be delivered.",
-        example: "You find an Instagram seller offering an iPhone at an unusually cheap price. After transferring the payment, the seller blocks your account and disappears."
+        pattern: "Bogus social media sellers advertise steep discounts and push instant direct bank transfers.",
+        quote: "\"Brand-new iPhone RM1,200 today only! Transfer via DuitNow now to reserve—no COD.\"",
+        image: "assets/images/whatsapp-shopping-scam.jpg",
+        alt: "WhatsApp online shopping scam chat pushing an urgent DuitNow transfer for a discounted iPhone"
     },
     {
         id: "investment",
         title: "Investment Scams",
-        description: "Investment scams involve fraudulent investment opportunities that promise unrealistic financial returns with little or no risk.",
-        example: "An online investment group promises guaranteed returns of 30% within seven days, then asks for additional fees before you can withdraw your profits."
+        pattern: "Fraudulent chat groups promise guaranteed high returns, then charge fake fees before withdrawals.",
+        quote: "\"Guaranteed 30% profit in seven days! Pay RM200 clearance fee now to withdraw.\"",
+        image: "assets/images/whatsapp-investment-scam.jpg",
+        alt: "WhatsApp investment group scam message promising 30 percent weekly profit and demanding a withdrawal fee"
     },
     {
         id: "love",
         title: "Love Scams",
-        description: "Love scams occur when criminals create fake online identities and develop romantic or emotional relationships with victims to gain their trust before asking for money.",
-        example: "Someone you meet online claims to work overseas. After developing a close relationship, they suddenly ask you to transfer money because of an emergency."
+        pattern: "Scammers build fast online romance using fake profiles, then invent urgent cash emergencies.",
+        quote: "\"I'm stuck overseas and my card failed—please transfer RM800 urgently for hospital bills.\"",
+        image: "assets/images/whatsapp-love-scam.jpg",
+        alt: "WhatsApp love scam message claiming an overseas emergency and requesting an urgent RM800 transfer"
     }
 ];
 
@@ -238,7 +250,7 @@ const QUIZ_DATA = [
             A: "Transfer the money right away before stock runs out",
             B: "Send your IC photo to prove you are a serious buyer",
             C: "Share your banking OTP to speed up payment",
-            D: "Verify the seller's legitimacy before paying, as unusually cheap deals can be online shopping scams"
+            "D": "Verify the seller's legitimacy before paying, as unusually cheap deals can be online shopping scams"
         },
         answer: "D",
         explanation: "Unusually cheap prices plus pressure to transfer immediately are common shopping-scam signals. Verify the seller first."
