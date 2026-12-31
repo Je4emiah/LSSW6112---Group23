@@ -206,80 +206,132 @@ const QUIZ_DATA = [
     {
         id: 1,
         topic: "phishing",
-        question: "You receive an urgent message saying your student portal expires today with a suspicious link. What should you do?",
+        question: "You receive an SMS claiming your university account will be suspended unless you verify your details via a link. What type of scam is this?",
         options: {
-            A: "Click the link immediately to verify your password",
-            B: "Never tap suspicious links; verify directly through the official university app or website",
-            C: "Forward the link to your classmates to test it first",
-            D: "Reply to the sender with your student ID and password"
+            A: "Phishing scam",
+            B: "Investment scam",
+            C: "Love scam",
+            D: "Online shopping scam"
         },
-        answer: "B",
-        explanation: "Think before you click: avoid suspicious links and always verify urgent alerts through the official university app or website."
+        answer: "A",
+        explanation: "Legitimate organisations do not threaten account suspension and demand details through an SMS link. Verify through the official app or website instead."
     },
     {
         id: 2,
-        topic: "otp-mfa",
-        question: "Someone claiming to represent your bank calls and asks for your OTP to cancel a fake transaction. How should you respond?",
+        topic: "mule-accounts",
+        question: "Someone offers you RM1,500 to temporarily receive business payments through your bank account. Why is this dangerous?",
         options: {
-            A: "Read out the OTP quickly so they can stop the charge",
-            B: "Share only the first three digits of your PIN",
-            C: "Never share your OTP, PIN, or banking credentials with anyone",
-            D: "Send a screenshot of the SMS code to prove your identity"
+            A: "Your bank will automatically freeze your account for tax reasons",
+            B: "Your account could be used as a mule account to move illegal or scam money",
+            C: "You cannot receive money from overseas accounts",
+            D: "It only applies to savings accounts opened this year"
         },
-        answer: "C",
-        explanation: "Never share your OTP, PIN, password, or banking credentials—even with someone claiming to represent your bank."
+        answer: "B",
+        explanation: "Letting someone move money through your account can make you a mule. You risk account freezing and legal consequences."
     },
     {
         id: 3,
-        topic: "mule-accounts",
-        question: "A stranger offers easy money if you let them rent or use your bank account to transfer funds. What risk is this?",
+        topic: "part-time-jobs",
+        question: "A WhatsApp recruiter promises RM300 daily for liking videos, then asks you to deposit RM100 to unlock a higher-paying task. What red flag is this?",
         options: {
-            A: "A legitimate part-time banking internship",
-            B: "A Mule Account Scam that can get your account frozen and lead to legal trouble",
-            C: "A standard university scholarship transfer",
-            D: "A safe way to earn passive income online"
+            A: "A legitimate part-time job with a training fee refund",
+            B: "A standard remote internship onboarding step",
+            C: "A part-time job scam asking for upfront money to earn easy payouts",
+            D: "A normal bank verification deposit"
         },
-        answer: "B",
-        explanation: "Protect your bank account: never lend, rent, or allow anyone to use your account to receive or transfer money, as this makes you a money mule."
+        answer: "C",
+        explanation: "Real jobs pay you; they do not ask you to pay first. Upfront deposits to unlock tasks are a classic task-scam red flag."
     },
     {
         id: 4,
-        topic: "verify-before-paying",
-        question: "Before paying an online seller or accepting an online part-time job offer, what is the safest step?",
+        topic: "online-shopping",
+        question: "You see an online seller advertising an iPhone at an unusually low price and asking for an immediate bank transfer. What should you do first?",
         options: {
-            A: "Transfer a deposit first to lock in the offer",
-            B: "Check the legitimacy of the seller or job offer before transferring any money",
-            C: "Trust the offer if they use a personal messaging account",
-            D: "Pay using an unverified direct bank transfer for a discount"
+            A: "Transfer the money right away before stock runs out",
+            B: "Send your IC photo to prove you are a serious buyer",
+            C: "Share your banking OTP to speed up payment",
+            "D": "Verify the seller's legitimacy before paying, as unusually cheap deals can be online shopping scams"
         },
-        answer: "B",
-        explanation: "Verify before paying: always check the legitimacy of online sellers, investment opportunities, and job offers before transferring money."
+        answer: "D",
+        explanation: "Unusually cheap prices plus pressure to transfer immediately are common shopping-scam signals. Verify the seller first."
     },
     {
         id: 5,
-        topic: "passwords-mfa",
-        question: "Which habit best stops account takeovers across your student email, banking, and social apps?",
+        topic: "investment",
+        question: "An online investment group promises guaranteed 30% returns in seven days, then asks for extra fees to withdraw profits. What is this?",
         options: {
-            A: "Using the same easy-to-remember password everywhere",
-            B: "Writing all your passwords in a public note",
-            C: "Creating unique strong passwords for different accounts and enabling MFA",
-            D: "Disabling Multi-Factor Authentication (MFA) to log in faster"
+            A: "A normal brokerage service charge",
+            B: "An investment scam using unrealistic returns and withdrawal fees",
+            C: "A standard bank transfer fee",
+            D: "A phishing email"
         },
-        answer: "C",
-        explanation: "Use strong, unique passwords for different accounts and enable Multi-Factor Authentication (MFA) to lock down every node."
+        answer: "B",
+        explanation: "Guaranteed high returns are a major red flag. Withdrawal fees are often used to squeeze even more money from victims."
     },
     {
         id: 6,
-        topic: "personal-information",
-        question: "Which type of personal data should you avoid posting or sharing publicly online?",
+        topic: "love",
+        question: "Someone you met online builds a close relationship while claiming to work overseas, then suddenly asks for money due to an emergency. What scam is this?",
         options: {
-            A: "Your IC number, student ID, home address, and banking details",
-            B: "Your favorite campus study spot",
-            C: "General cybersecurity awareness tips",
-            D: "Public university holiday dates"
+            A: "Love scam",
+            B: "Mule account scam",
+            C: "Part-time job scam",
+            D: "Online shopping scam"
         },
         answer: "A",
-        explanation: "Protect your personal information by avoiding public exposure of sensitive details like your IC number, student ID, address, and banking details."
+        explanation: "Romance plus a sudden emergency request for money is the classic love-scam pattern. Never send money to someone you have not met."
+    },
+    {
+        id: 7,
+        topic: "otp-mfa",
+        question: "Which of the following should you NEVER share, even if someone claims to represent your bank?",
+        options: {
+            A: "Your preferred language for SMS alerts",
+            B: "The public customer service phone number",
+            C: "Your OTP, PIN, password, or banking credentials",
+            D: "The name of your university"
+        },
+        answer: "C",
+        explanation: "Banks never ask for your OTP, PIN, password or banking credentials. Sharing them gives scammers full account access."
+    },
+    {
+        id: 8,
+        topic: "otp-mfa",
+        question: "If you accidentally clicked a phishing link and entered your login details, what should you do right away?",
+        options: {
+            A: "Reply to the message asking if it was real",
+            B: "Stop interacting with the site, change your password immediately, and enable Multi-Factor Authentication (MFA)",
+            C: "Wait a week to see if anything happens",
+            D: "Post your IC number publicly to warn others"
+        },
+        answer: "B",
+        explanation: "Act fast: stop interacting, change the password, enable MFA, and contact your bank if financial details were exposed."
+    },
+    {
+        id: 9,
+        topic: "nsrc-997",
+        question: "If you transferred money to a scammer, which hotline in Malaysia can you call alongside contacting your bank and lodging a police report?",
+        options: {
+            A: "The National Scam Response Centre (NSRC) at 997",
+            B: "Directory assistance at 103",
+            C: "Weather forecast line at 133",
+            D: "A random social media seller"
+        },
+        answer: "A",
+        explanation: "The National Scam Response Centre (NSRC) at 997 helps coordinate a fast response together with your bank and the police."
+    },
+    {
+        id: 10,
+        topic: "sc-investor-alert",
+        question: "Which list can you check to verify suspicious investment operators in Malaysia?",
+        options: {
+            A: "The Securities Commission Malaysia's Investor Alert List",
+            B: "A public comment thread on a promotional post",
+            C: "The sender's display name on messaging apps",
+            D: "An unverified group chat link"
+        },
+        answer: "A",
+        explanation: "The Securities Commission Malaysia's Investor Alert List flags unauthorised or suspicious investment operators."
     }
 ];
 
