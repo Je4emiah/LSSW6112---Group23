@@ -4,9 +4,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Type of Threats | CyberSafe Campus</title>
+    <title>Threats &amp; Real Examples | CyberSafe Campus</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- Google Analytics 4 -->
+    <style>
+        .threat-topbar {
+            max-width: 920px;
+            margin: 0 auto 1.75rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .threat-topbar .section-header {
+            margin-bottom: 0;
+        }
+
+        .threat-topbar .spot-btn {
+            width: auto;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .threat-accordion {
+            max-width: 920px;
+            margin: 0 auto;
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .threat-accordion details.threat-card {
+            display: block;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .threat-accordion details.threat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .threat-accordion details.threat-card[open] {
+            border-color: rgba(34, 201, 204, 0.72);
+            background: var(--card-elevated);
+        }
+
+        .threat-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 1.15rem 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            user-select: none;
+        }
+
+        .threat-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .threat-accordion details[open] .threat-summary {
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .accordion-chevron {
+            width: 10px;
+            height: 10px;
+            border-right: 2px solid var(--accent);
+            border-bottom: 2px solid var(--accent);
+            transform: rotate(45deg);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+            margin-right: 4px;
+        }
+
+        .threat-accordion details[open] .accordion-chevron {
+            transform: rotate(-135deg);
+        }
+
+        .threat-body {
+            padding: 1.25rem 1.35rem 1.35rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(230px, 0.85fr);
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .threat-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .threat-line {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+        }
+
+        .line-label {
+            font-weight: 700;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin-right: 0.35rem;
+        }
+
+        .threat-quote {
+            margin: 0;
+            padding: 0.75rem 0.95rem;
+            background: var(--example-bg);
+            border-left: 3px solid #25d366;
+            border-radius: 4px 10px 10px 10px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #eaf6ff;
+            font-style: italic;
+        }
+
+        .scam-shot {
+            margin: 0;
+            border-radius: 12px;
+            border: 1px dashed rgba(34, 201, 204, 0.42);
+            background: linear-gradient(145deg, rgba(37, 211, 102, 0.08), rgba(3, 25, 58, 0.72));
+            overflow: hidden;
+            min-height: 156px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scam-shot.has-image {
+            border-style: solid;
+        }
+
+        .scam-shot img {
+            display: none;
+            width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+        }
+
+        .scam-shot.has-image img {
+            display: block;
+        }
+
+        .scam-shot.has-image .shot-placeholder {
+            display: none;
+        }
+
+        .shot-placeholder {
+            padding: 1.1rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .shot-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: #4ade80;
+        }
+
+        .shot-title {
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .shot-status {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            opacity: 0.85;
+        }
+
+        .stay-curious-cue {
+            max-width: 920px;
+            margin: 2rem auto 0;
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.02em;
+            background: none;
+            border: 0;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        @media (max-width: 768px) {
+            .threat-body {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
     <script async src="https://www.google-analytics.com/analytics.js"></script>
 </head>
 
@@ -33,128 +232,168 @@
     <main>
         <section class="section-threat section-block" id="threats">
             <div class="container">
-                <div class="section-header">
-                    <h2>Type of threats</h2>
-                    <p class="subtitle">You can't beat a trap you don't see coming.</p>
+                <div class="threat-topbar">
+                    <div class="section-header">
+                        <h2>Threats &amp; Real Examples</h2>
+                        <p class="subtitle">You can't beat a trap you don't see coming.</p>
+                    </div>
+                    <a href="resources.html" class="btn-primary spot-btn">Spot a Scam →</a>
                 </div>
 
-                <div class="threat-grid">
-                    <div class="threat-card">
-                        <div class="threat-header">
-                            <div class="icon-circle"></div>
-                            <h3>Phishing Scams</h3>
+                <!-- Swap data-src to src on <img> when a pending WhatsApp screenshot is added -->
+                <div class="threat-accordion">
+                    <details class="threat-card" name="threat-accordion" data-threat-id="phishing" open>
+                        <summary class="threat-summary">
+                            <div class="threat-header">
+                                <div class="icon-circle" aria-hidden="true"></div>
+                                <h3>Phishing Scams</h3>
+                            </div>
+                            <span class="accordion-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="threat-body">
+                            <div class="threat-copy">
+                                <p class="threat-line"><span class="line-label">Pattern:</span>Scammers impersonate universities or banks using urgent threats to steal login credentials.</p>
+                                <blockquote class="threat-quote">"URGENT: Your student portal expires today. Verify your password immediately at mmu-login-check.com."</blockquote>
+                            </div>
+                            <figure class="scam-shot">
+                                <img data-src="assets/images/whatsapp-phishing.jpg"
+                                    alt="WhatsApp phishing scam message impersonating university support with a fake student portal verification link">
+                                <figcaption class="shot-placeholder">
+                                    <span class="shot-badge">WhatsApp Example</span>
+                                    <span class="shot-title">Phishing Scam Chat</span>
+                                    <span class="shot-status">Screenshot pending</span>
+                                </figcaption>
+                            </figure>
                         </div>
-                        <p class="threat-detail">
-                            Phishing is a cyberattack where scammers impersonate legitimate organisations, universities,
-                            banks, or individuals to trick victims into revealing sensitive information.
-                        </p>
-                        <div class="threat-example">
-                            <span class="example-label">Example:</span>
-                            <p>
-                                You receive an SMS claiming that your university account will be suspended unless you
-                                click a link and verify your student information.
-                            </p>
-                        </div>
-                    </div>
+                    </details>
 
-                    <div class="threat-card">
-                        <div class="threat-header">
-                            <div class="icon-circle"></div>
-                            <h3>Mule Account Scams</h3>
+                    <details class="threat-card" name="threat-accordion" data-threat-id="mule-accounts">
+                        <summary class="threat-summary">
+                            <div class="threat-header">
+                                <div class="icon-circle" aria-hidden="true"></div>
+                                <h3>Mule Account Scams</h3>
+                            </div>
+                            <span class="accordion-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="threat-body">
+                            <div class="threat-copy">
+                                <p class="threat-line"><span class="line-label">Pattern:</span>Criminals pay students to rent bank accounts for moving stolen scam funds.</p>
+                                <blockquote class="threat-quote">"Earn RM1,500 fast! Just lend your bank account three days for business payments."</blockquote>
+                            </div>
+                            <figure class="scam-shot">
+                                <img data-src="assets/images/whatsapp-mule-account.jpg"
+                                    alt="WhatsApp mule account scam message offering RM1,500 to borrow a student bank account">
+                                <figcaption class="shot-placeholder">
+                                    <span class="shot-badge">WhatsApp Example</span>
+                                    <span class="shot-title">Mule Account Chat</span>
+                                    <span class="shot-status">Screenshot pending</span>
+                                </figcaption>
+                            </figure>
                         </div>
-                        <p class="threat-detail">
-                            A mule account scam occurs when criminals use another person's bank account to receive,
-                            transfer or withdraw money obtained through illegal activities.
-                        </p>
-                        <div class="threat-example">
-                            <span class="example-label">Example:</span>
-                            <p>
-                                Someone offers you RM1,500 to lend them your bank account for a few days. They claim
-                                they simply need somewhere to temporarily receive business payments. In reality, your
-                                account could be used to transfer money obtained from scam victims.
-                            </p>
-                        </div>
-                    </div>
+                    </details>
 
-                    <div class="threat-card">
-                        <div class="threat-header">
-                            <div class="icon-circle"></div>
-                            <h3>Part-Time Job Scams</h3>
+                    <details class="threat-card" name="threat-accordion" data-threat-id="part-time-jobs">
+                        <summary class="threat-summary">
+                            <div class="threat-header">
+                                <div class="icon-circle" aria-hidden="true"></div>
+                                <h3>Part-Time Job Scams</h3>
+                            </div>
+                            <span class="accordion-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="threat-body">
+                            <div class="threat-copy">
+                                <p class="threat-line"><span class="line-label">Pattern:</span>Fake recruiters promise easy daily payouts, then demand upfront deposits to unlock tasks.</p>
+                                <blockquote class="threat-quote">"Get RM300 daily liking TikTok videos! Deposit RM100 now to unlock VIP tasks."</blockquote>
+                            </div>
+                            <figure class="scam-shot">
+                                <img data-src="assets/images/whatsapp-job-scam.jpg"
+                                    alt="WhatsApp part-time job scam message promising RM300 daily and asking for a RM100 deposit">
+                                <figcaption class="shot-placeholder">
+                                    <span class="shot-badge">WhatsApp Example</span>
+                                    <span class="shot-title">Job Task Scam Chat</span>
+                                    <span class="shot-status">Screenshot pending</span>
+                                </figcaption>
+                            </figure>
                         </div>
-                        <p class="threat-detail">
-                            Part-time job scams involve fake employment opportunities that promise easy money through
-                            simple online tasks. Scammers may ask victims to like videos, share posts, follow social
-                            media accounts or complete online purchases.
-                        </p>
-                        <div class="threat-example">
-                            <span class="example-label">Example:</span>
-                            <p>
-                                You receive a WhatsApp message offering RM300 daily for liking TikTok videos. After
-                                completing several tasks, the recruiter asks you to deposit RM100 to unlock a
-                                higher-paying task.
-                            </p>
-                        </div>
-                    </div>
+                    </details>
 
-                    <div class="threat-card">
-                        <div class="threat-header">
-                            <div class="icon-circle"></div>
-                            <h3>Online Shopping Scams</h3>
+                    <details class="threat-card" name="threat-accordion" data-threat-id="online-shopping">
+                        <summary class="threat-summary">
+                            <div class="threat-header">
+                                <div class="icon-circle" aria-hidden="true"></div>
+                                <h3>Online Shopping Scams</h3>
+                            </div>
+                            <span class="accordion-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="threat-body">
+                            <div class="threat-copy">
+                                <p class="threat-line"><span class="line-label">Pattern:</span>Bogus social media sellers advertise steep discounts and push instant direct bank transfers.</p>
+                                <blockquote class="threat-quote">"Brand-new iPhone RM1,200 today only! Transfer via DuitNow now to reserve—no COD."</blockquote>
+                            </div>
+                            <figure class="scam-shot">
+                                <img data-src="assets/images/whatsapp-shopping-scam.jpg"
+                                    alt="WhatsApp online shopping scam chat pushing an urgent DuitNow transfer for a discounted iPhone">
+                                <figcaption class="shot-placeholder">
+                                    <span class="shot-badge">WhatsApp Example</span>
+                                    <span class="shot-title">Shopping Scam Chat</span>
+                                    <span class="shot-status">Screenshot pending</span>
+                                </figcaption>
+                            </figure>
                         </div>
-                        <p class="threat-detail">
-                            Online shopping scams involve fraudulent sellers or websites that trick customers into
-                            making
-                            payments for products or services that may never be delivered. Scammers often advertise
-                            attractive prices to convince customers to transfer money quickly.
-                        </p>
-                        <div class="threat-example">
-                            <span class="example-label">Example:</span>
-                            <p>
-                                You find an Instagram seller offering an iPhone at an unusually cheap price. After
-                                transferring the payment, the seller blocks your account and disappears.
-                            </p>
-                        </div>
-                    </div>
+                    </details>
 
-                    <div class="threat-card">
-                        <div class="threat-header">
-                            <div class="icon-circle"></div>
-                            <h3>Investment Scams</h3>
+                    <details class="threat-card" name="threat-accordion" data-threat-id="investment">
+                        <summary class="threat-summary">
+                            <div class="threat-header">
+                                <div class="icon-circle" aria-hidden="true"></div>
+                                <h3>Investment Scams</h3>
+                            </div>
+                            <span class="accordion-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="threat-body">
+                            <div class="threat-copy">
+                                <p class="threat-line"><span class="line-label">Pattern:</span>Fraudulent chat groups promise guaranteed high returns, then charge fake fees before withdrawals.</p>
+                                <blockquote class="threat-quote">"Guaranteed 30% profit in seven days! Pay RM200 clearance fee now to withdraw."</blockquote>
+                            </div>
+                            <figure class="scam-shot">
+                                <img data-src="assets/images/whatsapp-investment-scam.jpg"
+                                    alt="WhatsApp investment group scam message promising 30 percent weekly profit and demanding a withdrawal fee">
+                                <figcaption class="shot-placeholder">
+                                    <span class="shot-badge">WhatsApp Example</span>
+                                    <span class="shot-title">Investment Scam Chat</span>
+                                    <span class="shot-status">Screenshot pending</span>
+                                </figcaption>
+                            </figure>
                         </div>
-                        <p class="threat-detail">
-                            Investment scams involve fraudulent investment opportunities that promise unrealistic
-                            financial
-                            returns with little or no risk.
-                        </p>
-                        <div class="threat-example">
-                            <span class="example-label">Example:</span>
-                            <p>
-                                Someone invites you to join an online investment group promising guaranteed returns of
-                                30% within seven days. After depositing money, you are asked to pay additional fees before
-                                withdrawing your profits.
-                            </p>
-                        </div>
-                    </div>
+                    </details>
 
-                    <div class="threat-card">
-                        <div class="threat-header">
-                            <div class="icon-circle"></div>
-                            <h3>Love Scams</h3>
+                    <details class="threat-card" name="threat-accordion" data-threat-id="love">
+                        <summary class="threat-summary">
+                            <div class="threat-header">
+                                <div class="icon-circle" aria-hidden="true"></div>
+                                <h3>Love Scams</h3>
+                            </div>
+                            <span class="accordion-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="threat-body">
+                            <div class="threat-copy">
+                                <p class="threat-line"><span class="line-label">Pattern:</span>Scammers build fast online romance using fake profiles, then invent urgent cash emergencies.</p>
+                                <blockquote class="threat-quote">"I'm stuck overseas and my card failed—please transfer RM800 urgently for hospital bills."</blockquote>
+                            </div>
+                            <figure class="scam-shot">
+                                <img data-src="assets/images/whatsapp-love-scam.jpg"
+                                    alt="WhatsApp love scam message claiming an overseas emergency and requesting an urgent RM800 transfer">
+                                <figcaption class="shot-placeholder">
+                                    <span class="shot-badge">WhatsApp Example</span>
+                                    <span class="shot-title">Love Scam Chat</span>
+                                    <span class="shot-status">Screenshot pending</span>
+                                </figcaption>
+                            </figure>
                         </div>
-                        <p class="threat-detail">
-                            Love scams occur when criminals create fake online identities and develop romantic or
-                            emotional relationships with victims to gain their trust. Once trust is earned, scammers
-                            invent emergencies or financial problems to convince victims to send money.
-                        </p>
-                        <div class="threat-example">
-                            <span class="example-label">Example:</span>
-                            <p>
-                                Someone you meet online claims to be working overseas. After developing a close
-                                relationship, they suddenly ask you to transfer money because of an emergency.
-                            </p>
-                        </div>
-                    </div>
+                    </details>
                 </div>
+
+                <p class="stay-curious-cue">Stay Curious!</p>
             </div>
         </section>
     </main>
@@ -175,6 +414,35 @@
     <script src="js/tracking.js"></script>
     <script src="js/content-data.js"></script>
     <script src="js/layout.js"></script>
+    <script>
+        (function () {
+            var cards = document.querySelectorAll(".threat-accordion details");
+            cards.forEach(function (card) {
+                card.addEventListener("toggle", function () {
+                    if (card.open) {
+                        cards.forEach(function (other) {
+                            if (other !== card) {
+                                other.open = false;
+                            }
+                        });
+                    }
+                });
+            });
+
+            document.querySelectorAll(".scam-shot img[src]").forEach(function (img) {
+                function reveal() {
+                    if (img.naturalWidth > 0) {
+                        img.closest(".scam-shot").classList.add("has-image");
+                    }
+                }
+                if (img.complete) {
+                    reveal();
+                } else {
+                    img.addEventListener("load", reveal, { once: true });
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>
