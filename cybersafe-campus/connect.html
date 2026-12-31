@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect | CyberSafe Campus</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" href="index.html" aria-label="Go to home">
+                <img class="brand-logo" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
+                <span class="brand-name">CyberSafe Campus</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="threats.html">Threats</a>
+                <a href="tips.html">Tips</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="what2do.html">What2Do</a>
+                <a href="connect.html" class="active">Connect</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section-block">
+            <div class="container" style="max-width: 820px; margin: 0 auto;">
+                <div class="section-header">
+                    <h2>Connect &amp; Student Feedback</h2>
+                    <p class="subtitle">Share your thoughts, scam encounters, or feedback with the campus community.</p>
+                </div>
+
+                <!-- 公开匿名留言板（对齐 Quiz 深海蓝 + 青色主题风格） -->
+                <div class="connect-card">
+                    <h3>Leave a Comment</h3>
+
+                    <div style="display:flex; flex-direction:column; gap:14px;">
+                        <textarea id="commentText" rows="3" class="comment-textarea"
+                            placeholder="Write your comment or share a campus scam experience..."></textarea>
+
+                        <button type="button" id="submitCommentBtn" class="post-btn">
+                            Post Comment
+                        </button>
+                    </div>
+
+                    <hr style="border:none; border-top:2px solid #199395; margin:24px 0; opacity: 0.5;">
+
+                    <h4>Recent Student Comments <span id="commentCount">0</span></h4>
+                    <div id="commentList" style="display:flex; flex-direction:column; gap:12px;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img class="brand-logo small" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
+                <div>
+                    <p class="footer-name">CyberSafe Campus</p>
+                    <p class="footer-note">Stay Smart, Stay Secure.</p>
+                </div>
+            </div>
+            <p class="footer-copy">&copy; 2026 CyberSafe Campus. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/tracking.js"></script>
+    <script src="js/content-data.js"></script>
+    <script src="js/connect.js"></script>
+</body>
+
+</html>
