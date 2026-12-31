@@ -1,19 +1,31 @@
-<nav class="site-nav" role="navigation">
-    <div class="nav-inner">
-        <a class="brand" href="index.html" aria-label="Go to home">
+<header class="side-nav-shell" role="banner">
+    <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation menu"
+        aria-expanded="false" aria-controls="sideNavDrawer">
+        <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+    </button>
+
+    <div class="side-nav-backdrop" id="sideNavBackdrop" hidden></div>
+
+    <nav class="side-nav-drawer" id="sideNavDrawer" aria-label="Primary pages" hidden>
+        <a class="drawer-brand" href="index.html" aria-label="Go to start">
             <img class="brand-logo" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
             <span class="brand-name">CyberSafe Campus</span>
         </a>
 
         <ul class="nav-links" role="menu">
-            <li><a href="index.html" data-track="nav_click">Home</a></li>
-            <li><a href="about.html" data-track="nav_click">About</a></li>
-            <li><a href="threats.html" data-track="nav_click">Threats</a></li>
-            <li><a href="resources.html" data-track="nav_click">Resources</a></li>
-            <li><a href="solution.html" data-track="nav_click">Solution</a></li>
-            <li><a href="quick-quiz.html" data-track="nav_click">Quick Quiz</a></li>
-            <li><a href="result.html" data-track="nav_click">Result</a></li>
-            <li><a href="connect.html" data-track="nav_click">Connect</a></li>
+            <li role="none"><a role="menuitem" href="index.html" data-track="nav_click">Start</a></li>
+            <li role="none"><a role="menuitem" href="about.html" data-track="nav_click">About</a></li>
+            <li role="none"><a role="menuitem" href="threats.html" data-track="nav_click">Scam Types</a></li>
+            <li role="none"><a role="menuitem" href="resources.html" data-track="nav_click">Watch &amp; Tools</a></li>
+            <li role="none"><a role="menuitem" href="solution.html" data-track="nav_click">What to Do</a></li>
+            <li role="none"><a role="menuitem" href="quiz.html" data-track="nav_click">Final Quiz</a></li>
+            <li role="none"><a role="menuitem" href="result.html" data-track="nav_click">Your Score</a></li>
+            <li role="none"><a role="menuitem" href="connect.html" data-track="nav_click">Updates &amp; Feedback</a>
+            </li>
         </ul>
-    </div>
-</nav>
+    </nav>
+</header>

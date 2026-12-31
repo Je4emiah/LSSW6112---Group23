@@ -112,51 +112,90 @@
      * (e.g., opening HTML files directly with file:// protocol).
      */
     var FALLBACK_NAV_HTML = [
-        '<nav class="site-nav" role="navigation">',
-        '    <div class="nav-inner">',
-        '        <a class="brand" href="index.html" aria-label="Go to home">',
+        '<header class="side-nav-shell" role="banner">',
+        '    <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sideNavDrawer">',
+        '        <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>',
+        '    </button>',
+        '    <div class="side-nav-backdrop" id="sideNavBackdrop" hidden></div>',
+        '    <nav class="side-nav-drawer" id="sideNavDrawer" aria-label="Primary pages" hidden>',
+        '        <a class="drawer-brand" href="index.html" aria-label="Go to start">',
         '            <img class="brand-logo" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">',
         '            <span class="brand-name">CyberSafe Campus</span>',
         '        </a>',
-        '',
         '        <ul class="nav-links" role="menu">',
-        '            <li><a href="index.html" data-track="nav_click">Home</a></li>',
-        '            <li><a href="about.html" data-track="nav_click">About</a></li>',
-        '            <li><a href="threats.html" data-track="nav_click">Threats</a></li>',
-        '            <li><a href="resources.html" data-track="nav_click">Resources</a></li>',
-        '            <li><a href="solution.html" data-track="nav_click">Solution</a></li>',
-        '            <li><a href="quick-quiz.html" data-track="nav_click">Quick Quiz</a></li>',
-        '            <li><a href="result.html" data-track="nav_click">Result</a></li>',
-        '            <li><a href="connect.html" data-track="nav_click">Connect</a></li>',
+        '            <li role="none"><a role="menuitem" href="index.html" data-track="nav_click">Start</a></li>',
+        '            <li role="none"><a role="menuitem" href="about.html" data-track="nav_click">About</a></li>',
+        '            <li role="none"><a role="menuitem" href="threats.html" data-track="nav_click">Scam Types</a></li>',
+        '            <li role="none"><a role="menuitem" href="resources.html" data-track="nav_click">Watch &amp; Tools</a></li>',
+        '            <li role="none"><a role="menuitem" href="solution.html" data-track="nav_click">What to Do</a></li>',
+        '            <li role="none"><a role="menuitem" href="quiz.html" data-track="nav_click">Final Quiz</a></li>',
+        '            <li role="none"><a role="menuitem" href="result.html" data-track="nav_click">Your Score</a></li>',
+        '            <li role="none"><a role="menuitem" href="connect.html" data-track="nav_click">Updates &amp; Feedback</a></li>',
         '        </ul>',
-        '    </div>',
-        '</nav>'
+        '    </nav>',
+        '</header>'
     ].join("\n");
 
-    /**
-     * Optional hook for rendering a shared nav from one place.
-     * Tries fetch() first (Live Server), falls back to inline HTML for
-     * direct file:// access. Keeps all pages in sync.
-     */
+    function bindDrawerToggle() {
+        var btn = document.getElementById("hamburgerBtn");
+        var drawer = document.getElementById("sideNavDrawer");
+        var backdrop = document.getElementById("sideNavBackdrop");
+        if (!btn || !drawer || btn.dataset.bound === "true") {
+            return;
+        }
+        btn.dataset.bound = "true";
+
+        function setOpen(isOpen) {
+            btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            drawer.hidden = !isOpen;
+            if (backdrop) {
+                backdrop.hidden = !isOpen;
+            }
+        }
+
+        btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var expanded = btn.getAttribute("aria-expanded") === "true";
+            setOpen(!expanded);
+        });
+
+        if (backdrop) {
+            backdrop.addEventListener("click", function () {
+                setOpen(false);
+            });
+        }
+
+        drawer.addEventListener("click", function (e) {
+            if (e.target.closest("a")) {
+                setOpen(false);
+            }
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+                setOpen(false);
+                btn.focus();
+            }
+        });
+    }
+
     async function mountSharedLayout() {
         var containers = document.querySelectorAll("[data-shared-nav]");
         if (!containers.length) {
+            bindDrawerToggle();
             return;
         }
 
         var navHtml = null;
-
-        // Try fetch() first (works with Live Server / HTTP)
         try {
             var response = await fetch("components/nav.html");
             if (response.ok) {
                 navHtml = await response.text();
             }
         } catch (error) {
-            // fetch() blocked (e.g., file:// protocol) — fall through to fallback
+            // Fallback for file:// or offline access
         }
 
-        // Fallback: use inline HTML
         if (!navHtml) {
             navHtml = FALLBACK_NAV_HTML;
         }
@@ -165,9 +204,9 @@
             container.innerHTML = navHtml;
         });
 
-        // Re-run active-link marking after injection
         markActiveNavLink();
         markScrollableNav();
+        bindDrawerToggle();
     }
 
     /**
@@ -239,4 +278,50 @@
 function initLandingPage() {
     // Minimal init - just ensure nav is marked correctly on landing page.
     // No heavy observers or animations that cause lag.
+}
+
+var FALLBACK_FOOTER_HTML = [
+    '<footer class="site-footer footer-bordered" role="contentinfo">',
+    '    <div class="container footer-inner">',
+    '        <div class="footer-brand">',
+    '            <img class="brand-logo small" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">',
+    '            <div>',
+    '                <p class="footer-name">CyberSafe Campus</p>',
+    '                <p class="footer-note">Stay Smart, Stay Secure.</p>',
+    '            </div>',
+    '        </div>',
+    '        <a class="footer-social" href="https://instagram.com" target="_blank" rel="noopener noreferrer" data-track="social_click">',
+    '            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>',
+    '            <span>Follow us</span>',
+    '        </a>',
+    '        <p class="footer-copy">&copy; <span data-footer-year>2026</span> CyberSafe Campus. All rights reserved.</p>',
+    '    </div>',
+    '</footer>'
+].join("\n");
+
+async function mountSharedFooter() {
+    var containers = document.querySelectorAll("[data-shared-footer]");
+    if (!containers.length) {
+        return;
+    }
+
+    var footerHtml = null;
+    try {
+        var response = await fetch("components/footer.html");
+        if (response.ok) {
+            footerHtml = await response.text();
+        }
+    } catch (error) {
+        // Fallback for file:// or offline access
+    }
+
+    if (!footerHtml) {
+        footerHtml = FALLBACK_FOOTER_HTML;
+    }
+
+    containers.forEach(function (container) {
+        container.innerHTML = footerHtml;
+    });
+
+    updateFooterYear();
 }
