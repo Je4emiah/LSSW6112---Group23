@@ -9,191 +9,73 @@
 </head>
 
 <body>
-    <main class="site-landing">
-        <!-- Skip link for accessibility -->
-        <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- 顶部导航栏 -->
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a class="brand" href="index.html" aria-label="Go to home">
+                <img class="brand-logo" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
+                <span class="brand-name">CyberSafe Campus</span>
+            </a>
 
-        <!-- Navigation -->
-        <div data-shared-nav></div>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="threats.html">Threats</a>
+                <a href="tips.html">Tips</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="what2do.html">What2Do</a>
+                <a href="connect.html" class="active">Connect</a>
+            </nav>
+        </div>
+    </header>
 
-        <!-- Hero Section -->
-        <section class="hero-section">
-            <div class="container">
-                <div class="hero-layout">
-                    <div class="hero-content-column">
-                        <div class="eyebrow">
-                            <span>CyberSafe Campus</span>
-                        </div>
-                        <h1 class="hero-heading">
-                            <span class="highlight-text">Stay</span>
-                            <span class="highlight-text">Involved</span>
-                        </h1>
-                        <p class="hero-subheading">
-                            Recent campaign updates, survey results, and social posts.
-                        </p>
-                        <div class="hero-cta">
-                            <a href="quiz.html" class="btn-primary hero-btn">
-                                Take the Quiz Again
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polygon points="5 3 19 12 5 21 5 3"/>
-                                </svg>
-                            </a>
-                            <a href="about.html" class="btn-secondary hero-btn-outline">
-                                Learn More
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Recent Posts & Survey Section -->
-        <section class="recent-posts section-block bg-secondary">
-            <div class="container">
+    <main>
+        <section class="section-block">
+            <div class="container" style="max-width: 820px; margin: 0 auto;">
                 <div class="section-header">
-                    <h2>Recent Posts &amp; Campus Survey</h2>
-                    <p class="section-subtitle">Campaign updates and survey results</p>
+                    <h2>Connect &amp; Student Feedback</h2>
+                    <p class="subtitle">Share your thoughts, scam encounters, or feedback with the campus community.</p>
                 </div>
 
-                <div class="live-stats">
-                    <div class="stat-box">
-                        <span class="num" id="quiz-count">0</span>
-                        <span class="lbl">Quiz Takers</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="num" id="quiz-complete">0</span>
-                        <span class="lbl">Quiz Completed</span>
-                    </div>
-                </div>
+                <!-- 公开匿名留言板（对齐 Quiz 深海蓝 + 青色主题风格） -->
+                <div class="connect-card">
+                    <h3>Leave a Comment</h3>
 
-                <div class="feed-list">
-                    <div class="feed-item">
-                        <span>Post: Fake part-time HR task scam breakdown</span>
-                        <span class="feed-right">
-                            <span class="feed-date">2026-12-18</span>
-                            <a class="pop-link" href="#" aria-label="Open post">↗</a>
-                        </span>
+                    <div style="display:flex; flex-direction:column; gap:14px;">
+                        <textarea id="commentText" rows="3" class="comment-textarea"
+                            placeholder="Write your comment or share a campus scam experience..."></textarea>
+
+                        <button type="button" id="submitCommentBtn" class="post-btn">
+                            Post Comment
+                        </button>
                     </div>
-                    <div class="feed-item">
-                        <span>Post: RM2,900 cashback WhatsApp bait alert</span>
-                        <span class="feed-right">
-                            <span class="feed-date">2026-12-12</span>
-                            <a class="pop-link" href="#" aria-label="Open post">↗</a>
-                        </span>
-                    </div>
+
+                    <hr style="border:none; border-top:2px solid #199395; margin:24px 0; opacity: 0.5;">
+
+                    <h4>Recent Student Comments <span id="commentCount">0</span></h4>
+                    <div id="commentList" style="display:flex; flex-direction:column; gap:12px;"></div>
                 </div>
             </div>
         </section>
-
-        <!-- Feedback Form (no personal data collected) -->
-        <section class="feedback-section bg-primary">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Your Feedback</h2>
-                    <p class="section-subtitle">Help us improve CyberSafe Campus</p>
-                </div>
-
-                <div class="rating-group">
-                    <fieldset>
-                        <legend>Rate your experience</legend>
-                        <div class="stars">
-                            <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
-                            <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
-                            <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
-                            <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
-                            <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
-                        </div>
-                    </fieldset>
-                </div>
-
-                <div class="form-group">
-                    <label for="feedback-message">Your message</label>
-                    <textarea id="feedback-message" name="feedback-message" rows="4" placeholder="What did you like or how can we improve?"></textarea>
-                </div>
-
-                <button type="button" class="btn-primary submit-feedback" id="submit-feedback">Send Feedback</button>
-                <p id="feedback-thankyou" class="thankyou" style="display:none;">Thank you for your feedback!</p>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="site-footer footer-bordered">
-            <div class="container footer-inner">
-                <div class="footer-brand">
-                    <img class="brand-logo small" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
-                    <div>
-                        <p class="footer-name">CyberSafe Campus</p>
-                        <p class="footer-note">Stay Smart, Stay Secure</p>
-                    </div>
-                </div>
-
-                <div class="footer-links">
-                    <a href="about.html">About Us</a>
-                    <a href="threats.html">Threats</a>
-                    <a href="tips.html">Tips</a>
-                    <a href="quick-quiz.html">Quick Quiz</a>
-                    <a href="connect.html">Connect</a>
-                </div>
-
-                <p class="footer-copy">&copy; 2026 CyberSafe Campus. All rights reserved.</p>
-            </div>
-        </footer>
     </main>
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KYMFD4DR3Q"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag("js", new Date());
-        gtag("config", "G-KYMFD4DR3Q");
-    </script>
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img class="brand-logo small" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
+                <div>
+                    <p class="footer-name">CyberSafe Campus</p>
+                    <p class="footer-note">Stay Smart, Stay Secure.</p>
+                </div>
+            </div>
+            <p class="footer-copy">&copy; 2026 CyberSafe Campus. All rights reserved.</p>
+        </div>
+    </footer>
+
     <script src="js/tracking.js"></script>
-    <script src="js/layout.js"></script>
-    <script src="js/analytics-display.js"></script>
-    <script>
-        (function () {
-            "use strict";
-
-            var ratingInputs = document.querySelectorAll('input[name="rating"]');
-            var messageEl = document.getElementById("feedback-message");
-            var submitBtn = document.getElementById("submit-feedback");
-            var thankyouEl = document.getElementById("feedback-thankyou");
-
-            var selectedRating = null;
-
-            ratingInputs.forEach(function (input) {
-                input.addEventListener("change", function () {
-                    selectedRating = parseInt(this.value, 10);
-                });
-            });
-
-            submitBtn.addEventListener("click", function () {
-                var message = messageEl ? messageEl.value.trim() : "";
-
-                if (!selectedRating) {
-                    return;
-                }
-
-                // Track via CyberSafeTrack -> GA4 (gtag.js) on quiz.html only; here it stores locally
-                if (window.CyberSafeTrack) {
-                    window.CyberSafeTrack.track("feedback_submit", {
-                        rating: selectedRating,
-                        message: message || ""
-                    });
-                }
-
-                // Show thank you
-                if (submitBtn) submitBtn.style.display = "none";
-                if (thankyouEl) thankyouEl.style.display = "block";
-
-                // Reset form
-                ratingInputs.forEach(function (input) { input.checked = false; });
-                if (messageEl) messageEl.value = "";
-                selectedRating = null;
-            });
-        })();
-    </script>
+    <script src="js/content-data.js"></script>
+    <script src="js/connect.js"></script>
 </body>
 
 </html>
