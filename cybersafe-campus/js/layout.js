@@ -211,13 +211,62 @@
     /**
      * Run all layout helpers. Safe to call more than once.
      */
-    async function initLayout() {
-        markActiveNavLink();
-        markScrollableNav();
-        updateFooterYear();
-        await mountSharedLayout();
-        await mountSharedFooter();
+    var NEXT_BUTTON_HTML = [
+    '<a id="next-float" class="next-float" href="#" aria-label="Go to next page">Next →</a>'
+].join("");
+
+function mountNextButton() {
+    var body = document.body;
+    var nextHref = body.getAttribute("data-next-href");
+    if (!nextHref) {
+        return; // final page – no Next button
     }
+
+    var existing = document.getElementById("next-float");
+    if (!existing) {
+        var btn = document.createElement("a");
+        btn.id = "next-float";
+        btn.className = "next-float";
+        btn.href = nextHref;
+        btn.setAttribute("aria-label", "Go to next page");
+        btn.textContent = "Next →";
+        document.body.appendChild(btn);
+    }
+
+    var btn = document.getElementById("next-float");
+    if (btn.getAttribute("href") !== nextHref) {
+        btn.setAttribute("href", nextHref);
+    }
+
+    function updateVisibility() {
+        if (document.documentElement.scrollHeight <= window.innerHeight + 10) {
+            btn.classList.add("is-visible");
+            return;
+        }
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        var scrollHeight = document.documentElement.scrollHeight;
+        var clientHeight = document.documentElement.clientHeight;
+        var nearBottom = scrollTop + clientHeight >= scrollHeight - 120;
+
+        if (nearBottom) {
+            btn.classList.add("is-visible");
+        } else {
+            btn.classList.remove("is-visible");
+        }
+    }
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    updateVisibility();
+}
+
+async function initLayout() {
+    markActiveNavLink();
+    markScrollableNav();
+    updateFooterYear();
+    await mountSharedLayout();
+    await mountSharedFooter();
+    mountNextButton();
+}
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", function () {
