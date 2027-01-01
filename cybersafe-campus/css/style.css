@@ -756,11 +756,13 @@ a {
     .connect-card {
         padding: 20px 14px;
     }
+
     .post-btn {
         width: 100%;
         font-size: 16px;
     }
 }
+
 /* ===== 31/12/26 update for connect.html "End at here" ===== */
 
 /* What2Do */
@@ -924,10 +926,10 @@ a {
     color: var(--text-muted);
 }
 
-/* Next action button at bottom of each page */
+/* Next action link at bottom of each page - clean minimalist style */
 .next-action {
-    margin: 4rem 0 2rem;
-    padding-top: 2rem;
+    margin: 3rem 0 1rem;
+    padding-top: 1.5rem;
     border-top: 1px solid rgba(34, 201, 204, 0.2);
 }
 
@@ -936,7 +938,23 @@ a {
 }
 
 .next-action .spot-btn {
-    margin: 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(34, 201, 204, 0.45);
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.next-action .spot-btn:hover {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+    transform: translateY(-1px);
 }
 
 .btn-primary,
@@ -1837,5 +1855,38 @@ a {
 
     .landing-grid--image-first .landing-media {
         order: -1;
+    }
+}
+
+.takeaways-block {
+    max-width: 760px;
+    margin: 2.25rem auto 0;
+    text-align: left;
+}
+
+.takeaways-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.takeaways-list li {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+.takeaways-list strong {
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .takeaways-list {
+        grid-template-columns: 1fr;
     }
 }

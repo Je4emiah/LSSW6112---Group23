@@ -9,13 +9,13 @@
 </head>
 
 <body>
-    <main class="site-landing">
-        <!-- Skip link for accessibility -->
-        <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-        <!-- Navigation -->
-        <div data-shared-nav></div>
+    <!-- Navigation -->
+    <div data-shared-nav></div>
 
+    <main id="main-content">
         <!-- Hero Section -->
         <section class="hero-section">
             <div class="container">
@@ -28,14 +28,6 @@
                         <p class="hero-subheading">
                             Recent campaign updates, survey results, and social posts.
                         </p>
-                        <div class="hero-cta">
-                            <a href="quiz.html" class="btn-primary hero-btn">
-                                Take the Quiz Again
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polygon points="5 3 19 12 5 21 5 3"/>
-                                </svg>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -109,35 +101,9 @@
                 <p id="feedback-thankyou" class="thankyou" style="display:none;">Thank you for your feedback!</p>
             </div>
         </section>
-
-        <!-- Footer -->
-        <section class="next-action">
-            <div class="container">
-                <a href="index.html" class="btn-primary spot-btn">Spot a Scam →</a>
-            </div>
-        </section>
-
-        <footer class="site-footer footer-bordered">
-            <div class="container footer-inner">
-                <div class="footer-brand">
-                    <img class="brand-logo small" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
-                    <div>
-                        <p class="footer-name">CyberSafe Campus</p>
-                        <p class="footer-note">Stay Smart, Stay Secure</p>
-                    </div>
-                </div>
-
-                <div class="footer-links">
-                    <a href="threats.html">Threats</a>
-                    <a href="tips.html">Tips</a>
-                    <a href="quick-quiz.html">Quick Quiz</a>
-                    <a href="connect.html">Connect</a>
-                </div>
-
-                <p class="footer-copy">&copy; 2026 CyberSafe Campus. All rights reserved.</p>
-            </div>
-        </footer>
     </main>
+
+    <div data-shared-footer></div>
 
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KYMFD4DR3Q"></script>
@@ -174,7 +140,6 @@
                     return;
                 }
 
-                // Track via CyberSafeTrack -> GA4 (gtag.js) on quiz.html only; here it stores locally
                 if (window.CyberSafeTrack) {
                     window.CyberSafeTrack.track("feedback_submit", {
                         rating: selectedRating,
@@ -182,11 +147,9 @@
                     });
                 }
 
-                // Show thank you
                 if (submitBtn) submitBtn.style.display = "none";
                 if (thankyouEl) thankyouEl.style.display = "block";
 
-                // Reset form
                 ratingInputs.forEach(function (input) { input.checked = false; });
                 if (messageEl) messageEl.value = "";
                 selectedRating = null;

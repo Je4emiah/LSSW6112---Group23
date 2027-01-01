@@ -124,12 +124,11 @@
         '        </a>',
         '        <ul class="nav-links" role="menu">',
         '            <li role="none"><a role="menuitem" href="index.html" data-track="nav_click">Start</a></li>',
-        '            <li role="none"><a role="menuitem" href="about.html" data-track="nav_click">About</a></li>',
         '            <li role="none"><a role="menuitem" href="threats.html" data-track="nav_click">Scam Types</a></li>',
         '            <li role="none"><a role="menuitem" href="resources.html" data-track="nav_click">Watch &amp; Tools</a></li>',
         '            <li role="none"><a role="menuitem" href="solution.html" data-track="nav_click">What to Do</a></li>',
         '            <li role="none"><a role="menuitem" href="quiz.html" data-track="nav_click">Final Quiz</a></li>',
-        '            <li role="none"><a role="menuitem" href="result.html" data-track="nav_click">Your Score</a></li>',
+        '            <li role="none"><a role="menuitem" href="takeaway.html" data-track="nav_click">Takeaway</a></li>',
         '            <li role="none"><a role="menuitem" href="connect.html" data-track="nav_click">Updates &amp; Feedback</a></li>',
         '        </ul>',
         '    </nav>',
@@ -217,6 +216,7 @@
         markScrollableNav();
         updateFooterYear();
         await mountSharedLayout();
+        await mountSharedFooter();
     }
 
     if (document.readyState === "loading") {
