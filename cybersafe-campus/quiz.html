@@ -7,40 +7,34 @@
     <title>Cybersecurity Quiz | CyberSafe Campus</title>
     <link rel="stylesheet" href="css/style.css">
     <!-- Google Analytics 4 -->
-    <script async src="https://www.google-analytics.com/analytics.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KYMFD4DR3Q"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "G-KYMFD4DR3Q");
+    </script>
 </head>
 
-<body>
-    <header class="site-nav">
-        <div class="nav-inner">
-            <a class="brand" href="index.html" aria-label="Go to home">
-                <img class="brand-logo" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
-                <span class="brand-name">CyberSafe Campus</span>
-            </a>
+<body data-next-href="takeaway.html">
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-            <nav class="nav-links" aria-label="Primary navigation">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="threats.html">Threats</a>
-                <a href="tips.html">Tips</a>
-                <a href="quiz.html" class="active">Quiz</a>
-                <a href="what2do.html">What2Do</a>
-            </nav>
-        </div>
-    </header>
+    <!-- Navigation -->
+    <div data-shared-nav></div>
 
-    <main>
-        <section class="section-quiz section-block" id="quiz">
+    <main id="main-content">
+        <section class="section-quiz section-block mt-2" id="quiz">
             <div class="container">
                 <div class="section-header">
-                    <h2>Cybersecurity Quiz</h2>
-                    <p class="subtitle">Test what you know and learn what you missed.</p>
+                    <h2 class="cs-section-title">Let's see if you know...</h2>
                 </div>
 
                 <div class="quiz-shell">
                     <div class="quiz-cards">
                         <div class="question-card">
-                            <h3 id="questionTitle">Loading question...</h3>
+                            <h2 id="questionContext" class="cs-cart-title">Loading scenario...</h2>
+                            <p id="questionTitle" class="cs-card-title">Loading question...</p>
                         </div>
 
                         <div class="options-group" id="optionsGroup"></div>
@@ -49,7 +43,7 @@
 
                         <div class="command-bar">
                             <div class="step-progress" id="progressBar">
-                                <span id="stepText">1 / 10</span>
+                                <span id="stepText">1 / 5</span>
                             </div>
 
                             <div class="buttons-group">
@@ -64,18 +58,7 @@
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <div class="footer-brand">
-                <img class="brand-logo small" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
-                <div>
-                    <p class="footer-name">CyberSafe Campus</p>
-                    <p class="footer-note">Stay Smart, Stay Secure.</p>
-                </div>
-            </div>
-            <p class="footer-copy">&copy; 2026 CyberSafe Campus. All rights reserved.</p>
-        </div>
-    </footer>
+    <div data-shared-footer></div>
 
     <script src="js/tracking.js"></script>
     <script src="js/content-data.js"></script>

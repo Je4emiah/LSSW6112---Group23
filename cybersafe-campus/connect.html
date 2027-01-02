@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect | CyberSafe Campus</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <div data-shared-nav></div>
+
+    <main id="main-content" class="landing page">
+        <!-- 5-Star Feedback Form (Jeremiah's feature - privacy safe, no name/email) -->
+        <section class="feedback-section bg-primary" id="feedback">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="cs-section-title">Your Feedback</h2>
+                    <p class="cs-lead-text">We'd love to hear your feedback, it helps us to grow!</p>
+                </div>
+
+                <div class="rating-group">
+                    <fieldset>
+                        <legend class="cs-card-title">How's your experience?</legend>
+                        <div class="stars">
+                            <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+                            <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                            <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                            <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                            <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+                        </div>
+                    </fieldset>
+                    <p id="feedback-hint" class="feedback-hint" role="alert" hidden>Please select a star rating before sending your feedback.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedback-message">Drop a thought here</label>
+                    <textarea id="feedback-message" name="feedback-message" rows="4"
+                        placeholder="Hmm, what's on your mind? Once done, click Send - as anonymous - no privacy data is collected."></textarea>
+                </div>
+
+                <button type="button" class="btn-primary submit-feedback" id="submit-feedback">Send</button>
+                <p id="feedback-thankyou" class="thankyou" role="status" aria-live="polite">Thank you for your feedback!</p>
+            </div>
+
+            <a href="#social-updates" class="learn-more-scroll">Check this out!</a>
+        </section>
+
+        <!-- Our Social Media Updates (Jieden's feature - kept) -->
+        <section class="section-block" id="social-updates">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="cs-section-title">Latest From Our Social Media</h2>
+                    <p class="cs-lead-text">Stay ahead of campus scams by checking out our latest tips, posters, and
+                        awareness reels.</p>
+                </div>
+
+                <div class="threat-grid cs-social-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div data-shared-footer></div>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KYMFD4DR3Q"></script>
+    <script src="js/post.js"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "G-KYMFD4DR3Q");
+    </script>
+    <script src="js/tracking.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/analytics-display.js"></script>
+    <script src="js/feedback.js"></script>
+</body>
+
+</html>

@@ -6,71 +6,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CyberSafe Campus | Cybersecurity Awareness</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.google-analytics.com/analytics.js"></script>
 </head>
 
-<body>
-    <header class="site-nav">
-        <div class="nav-inner">
-            <a class="brand" href="index.html" aria-label="Go to home">
-                <img class="brand-logo" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
-                <span class="brand-name">CyberSafe Campus</span>
-            </a>
+<body data-next-href="threats.html">
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-            <nav class="nav-links" aria-label="Primary navigation">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="threats.html">Threats</a>
-                <a href="tips.html">Tips</a>
-                <a href="quiz.html">Quiz</a>
-                <a href="what2do.html">What2Do</a>
-            </nav>
-        </div>
-    </header>
+    <!-- Navigation -->
+    <div data-shared-nav></div>
 
-    <main>
-        <section class="section-intro section-block" id="intro">
+    <main id="main-content" class="landing-page">
+        <!-- Row 1: Text + Image -->
+        <section class="section-intro landing-row" id="intro">
             <div class="container">
-                <div class="intro-layout">
-                    <div class="intro-content">
-                        <p class="eyebrow">UNIVERSITY CYBERSECURITY AWARENESS CAMPAIGN</p>
-                        <h1>CyberSafe Campus</h1>
-                        <p class="eyebrow">Pause before you tap.</p>
-                        <p class="subtitle">
-                            Scammers actively target university students with fake internships, phishing links, and
-                            account takeovers. Learn how to spot red flags early, lock down your personal data, and take
-                            immediate action if you ever get compromised.
-                        </p>
-                        <div class="hero-actions">
-                            <a href="quiz.html" class="btn-primary">Test Your Scam Radar</a>
-                            <a href="threats.html" class="btn-secondary">Explore Threats</a>
-                        </div>
+                <div class="landing-grid landing-grid--text-first">
+                    <div class="landing-copy">
+                        <h1 class="cs-page-title">Can you spot the scam before it costs you?</h1>
+                        <p class="cs-lead-text">Six scams students actually meet. Short, interactive, no sign-up.</p>
                     </div>
+                    <div class="landing-media">
+                        <img src="assets/images/about-mission.jpeg" alt="Digital key icon over code and network lines">
+                    </div>
+                </div>
+            </div>
 
-                    <div class="image-placeholder" aria-label="Digital network visual">
-                        <img src="assets/images/hero-banner.jpeg" alt="Glowing digital data streams and cybersecurity lights">
+            <a href="#about" class="learn-more-scroll">Learn more</a>
+        </section>
+
+        <!-- Row 2: Reversed Layout -> Image + Text -->
+        <section class="section-about landing-row" id="about">
+            <div class="container">
+                <div class="landing-grid landing-grid--image-first">
+                    <div class="landing-media">
+                        <img src="assets/images/tips-security.jpeg"
+                            alt="Connected network nodes with glowing lock icons">
+                    </div>
+                    <div class="landing-copy">
+                        <h2 class="cs-section-title">About CyberSafe Campus</h2>
+                        <p class="cs-body-text">CyberSafe Campus is a cybersecurity awareness campaign designed to help
+                            students recognize and avoid online scams. We cover phishing, mule accounts, part-time job
+                            scams, online shopping scams, investment scams, and love scams.</p>
+                        <p class="cs-body-text">Take the quick quiz to test your knowledge and learn how to stay safe
+                            online.</p>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <div class="footer-brand">
-                <img class="brand-logo small" src="assets/images/brand-logo.png" alt="CyberSafe Campus logo">
-                <div>
-                    <p class="footer-name">CyberSafe Campus</p>
-                    <p class="footer-note">Stay Smart, Stay Secure.</p>
-                </div>
-            </div>
-            <p class="footer-copy">&copy; 2026 CyberSafe Campus. All rights reserved.</p>
-        </div>
-    </footer>
+    <div data-shared-footer></div>
 
-    <script src="js/tracking.js"></script>
-    <script src="js/content-data.js"></script>
     <script src="js/layout.js"></script>
 </body>
 
