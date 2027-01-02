@@ -16,22 +16,87 @@
     <div data-shared-nav></div>
 
     <main id="main-content">
-        <section class="section-takeaway section-block">
+        <section class="section-takeaway section-block" style="margin-top: 2rem;">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="cs-section-title">Here's everyone's favourite part, the easy takeaway</h2>
-                    <p class="cs-lead-text">Six simple habits to keep your accounts and data safe.</p>
-                </div>
+                <div class="threat-topbar">
 
-                <div class="takeaways-block">
-                    <ul class="takeaways-list">
-                        <li><span class="cs-card-title">Think before you click.</span><span class="cs-body-text"> Avoid suspicious links and unexpected attachments. Verify the sender first.</span></li>
-                        <li><span class="cs-card-title">Never share your OTP or passwords.</span><span class="cs-body-text"> Banks and legit services will never ask for your OTP, PIN, or banking credentials.</span></li>
-                        <li><span class="cs-card-title">Protect your bank account.</span><span class="cs-body-text"> Never lend, rent, or let anyone use your account to receive or transfer money.</span></li>
-                        <li><span class="cs-card-title">Verify before paying.</span><span class="cs-body-text"> Check sellers, investment offers, and job posts before transferring any money.</span></li>
-                        <li><span class="cs-card-title">Use strong, unique passwords.</span><span class="cs-body-text"> Different passwords for each account, and turn on Multi-Factor Authentication (MFA).</span></li>
-                        <li><span class="cs-card-title">Guard your personal info.</span><span class="cs-body-text"> Don't post your IC number, student ID, address, or banking details publicly.</span></li>
-                    </ul>
+                    <div class="section-header">
+                        <h2 class="cs-section-title">Just <strong>6</strong> simple habits</h2>
+                        <p class="cs-lead-text">to keep your accounts and data safe.</p>
+                    </div>
+                </div>
+                <div class="takeaway-peel-grid">
+                    <button type="button" class="habit-card" aria-expanded="false">
+                        <span class="habit-cue cs-meta-text">Reveal</span>
+                        <span class="habit-backdrop" aria-hidden="true">
+                            <span class="habit-art-title">Think before you click.</span>
+                        </span>
+                        <span class="habit-foreground">
+                            <span class="habit-body cs-body-text">
+                                Avoid suspicious links and unexpected attachments. Verify the sender first.
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="habit-card" aria-expanded="false">
+                        <span class="habit-cue cs-meta-text">Reveal</span>
+                        <span class="habit-backdrop" aria-hidden="true">
+                            <span class="habit-art-title">Never share your OTP or passwords.</span>
+                        </span>
+                        <span class="habit-foreground">
+                            <span class="habit-body cs-body-text">
+                                Banks and legit services will never ask for your OTP, PIN, or banking credentials.
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="habit-card" aria-expanded="false">
+                        <span class="habit-cue cs-meta-text">Reveal</span>
+                        <span class="habit-backdrop" aria-hidden="true">
+                            <span class="habit-art-title">Protect your bank account.</span>
+                        </span>
+                        <span class="habit-foreground">
+                            <span class="habit-body cs-body-text">
+                                Never lend, rent, or let anyone use your account to receive or transfer money.
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="habit-card" aria-expanded="false">
+                        <span class="habit-cue cs-meta-text">Reveal</span>
+                        <span class="habit-backdrop" aria-hidden="true">
+                            <span class="habit-art-title">Verify before paying.</span>
+                        </span>
+                        <span class="habit-foreground">
+                            <span class="habit-body cs-body-text">
+                                Check sellers, investment offers, and job posts before transferring any money.
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="habit-card" aria-expanded="false">
+                        <span class="habit-cue cs-meta-text">Reveal</span>
+                        <span class="habit-backdrop" aria-hidden="true">
+                            <span class="habit-art-title">Use strong, unique passwords.</span>
+                        </span>
+                        <span class="habit-foreground">
+                            <span class="habit-body cs-body-text">
+                                Different passwords for each account, and turn on Multi-Factor Authentication (MFA).
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="habit-card" aria-expanded="false">
+                        <span class="habit-cue cs-meta-text">Reveal</span>
+                        <span class="habit-backdrop" aria-hidden="true">
+                            <span class="habit-art-title">Guard your personal info.</span>
+                        </span>
+                        <span class="habit-foreground">
+                            <span class="habit-body cs-body-text">
+                                Don't post your IC number, student ID, address, or banking details publicly.
+                            </span>
+                        </span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -41,5 +106,220 @@
 
     <script src="js/layout.js"></script>
 </body>
+
+<script>
+    (function () {
+        var audioCtx = null;
+
+        function getAudioContext() {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) {
+                audioCtx = new Ctx();
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume().catch(function () { });
+            }
+            return audioCtx;
+        }
+
+        function playPeelSfx(isRevealing) {
+            var ctx = getAudioContext();
+            if (!ctx) return;
+
+            var duration = isRevealing ? 0.16 : 0.12;
+            var sampleCount = Math.floor(ctx.sampleRate * duration);
+            var buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+            var data = buffer.getChannelData(0);
+
+            for (var i = 0; i < sampleCount; i++) {
+                var progress = i / sampleCount;
+                var envelope = Math.sin(Math.PI * progress);
+                data[i] = (Math.random() * 2 - 1) * envelope;
+            }
+
+            var noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            var filter = ctx.createBiquadFilter();
+            filter.type = "bandpass";
+            filter.Q.value = 1.8;
+
+            var now = ctx.currentTime;
+            if (isRevealing) {
+                filter.frequency.setValueAtTime(550, now);
+                filter.frequency.exponentialRampToValueAtTime(2200, now + duration);
+            } else {
+                filter.frequency.setValueAtTime(1900, now);
+                filter.frequency.exponentialRampToValueAtTime(600, now + duration);
+            }
+
+            var gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.14, now + duration * 0.35);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+
+            noise.start(now);
+            noise.stop(now + duration);
+        }
+
+        var cards = document.querySelectorAll(".habit-card");
+        cards.forEach(function (card) {
+            card.addEventListener("click", function () {
+                var isRevealed = card.classList.toggle("is-peeled");
+                card.setAttribute("aria-expanded", isRevealed ? "true" : "false");
+                playPeelSfx(isRevealed);
+            });
+        });
+    })();
+</script>
+
+<style>
+    .takeaway-peel-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem;
+        margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .takeaway-peel-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .habit-card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        min-height: 154px;
+        /* gives larger text a bit more breathing room */
+        text-align: left;
+        border-radius: 14px;
+        border: 1px solid rgba(34, 201, 204, 0.25);
+        background: rgba(3, 25, 58, 0.85);
+        cursor: pointer;
+        overflow: hidden;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        padding: 1.5rem 1.6rem;
+    }
+
+    .habit-card:hover {
+        border-color: rgba(34, 201, 204, 0.65);
+        box-shadow: 0 12px 28px rgba(1, 14, 34, 0.45);
+    }
+
+    .habit-card:focus-visible {
+        outline: 2px solid var(--accent, #22c9cc);
+        outline-offset: 2px;
+    }
+
+    /* Typography art layer in the back: big, tight, and swells + blurs on reveal */
+    .habit-backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        padding: 1rem 1.35rem;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .habit-art-title {
+        font-family: var(--font-display, inherit);
+        font-weight: 700;
+        font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+        line-height: 1.02;
+        color: rgba(186, 236, 247, 0.34);
+        letter-spacing: -0.03em;
+        transform: scale(1);
+        filter: blur(0px);
+        transform-origin: left center;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+            filter 0.45s ease,
+            color 0.35s ease;
+    }
+
+    .habit-card:hover .habit-art-title {
+        color: rgba(186, 236, 247, 0.46);
+        transform: scale(1.03);
+    }
+
+    /* Subtle cue in top-right before peeling */
+    .habit-cue {
+        position: absolute;
+        top: 0.85rem;
+        right: 1rem;
+        z-index: 3;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        background: rgba(34, 201, 204, 0.14);
+        border: 1px solid rgba(34, 201, 204, 0.35);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Foreground explanation layer */
+    .habit-foreground {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding: 0.35rem 0.2rem;
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+        transition: opacity 0.32s ease 0.1s,
+            transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+
+    .habit-body {
+        display: block;
+        border-radius: 10px;
+        font-size: 1.08rem;
+        line-height: 1.55;
+        font-weight: 500;
+        color: #f4f9fc;
+        padding: 0.75rem 0.9rem;
+        background: rgba(2, 16, 38, 0.78);
+        backdrop-filter: blur(2px);
+    }
+
+    /* Active / Peeled state: background typography swells & blurs, foreground pops in */
+    .habit-card.is-peeled {
+        border-color: rgba(34, 201, 204, 0.55);
+    }
+
+    .habit-card.is-peeled .habit-art-title {
+        transform: scale(1.14);
+        color: rgba(34, 201, 204, 0.28);
+        filter: blur(4.5px);
+    }
+
+    .habit-card.is-peeled .habit-cue {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    .habit-card.is-peeled .habit-foreground {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .habit-card,
+        .habit-art-title,
+        .habit-cue,
+        .habit-foreground,
+        .habit-body {
+            transition: none !important;
+        }
+    }
+</style>
 
 </html>

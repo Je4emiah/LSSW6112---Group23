@@ -491,9 +491,11 @@ a {
 }
 
 .question-card {
+    row-gap: .5rem;
     min-height: 60px;
     display: flex;
     align-items: flex-start;
+    flex-direction: column;
 }
 
 .question-card h3 {
@@ -926,12 +928,18 @@ a {
     color: var(--text-muted);
 }
 
-/* Floating top-right Next button - glass pill matching hamburger */
-.next-float {
+.floating-nav-group {
     position: fixed;
     top: 16px;
     right: 16px;
     z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Floating top-right Next / Back pill buttons - glass pill matching hamburger */
+.floating-next-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -946,22 +954,16 @@ a {
     background: rgba(3, 25, 58, 0.9);
     backdrop-filter: blur(14px);
     box-shadow: 0 10px 28px rgba(1, 14, 34, 0.4);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.2s ease, border-color 0.2s ease;
-    transform: translateY(4px);
-}
-
-.next-float.is-visible {
     opacity: 1;
     pointer-events: auto;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.next-float:hover {
+.floating-next-btn:hover {
     border-color: var(--accent);
     color: #ffffff;
-    transform: translateY(-1px);
+    transform: translateY(-1px) scale(1);
 }
 
 .btn-primary,
@@ -1000,6 +1002,11 @@ a {
     border-top: 1px solid rgba(34, 201, 204, 0.2);
     background: rgba(2, 24, 54, 0.72);
     padding: 24px 0 32px;
+}
+
+/* Push shared footer to bottom of viewport on short pages */
+[data-shared-footer] {
+    margin-top: auto;
 }
 
 .footer-inner {
@@ -1082,22 +1089,16 @@ a {
 /* ================== Threat Accordion Styles ================== */
 .threat-topbar {
     max-width: 920px;
-    margin: 0 auto 1.75rem;
+    margin: 0 max(1rem) 1.75rem;
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
+    justify-content: left;
     gap: 1rem;
     flex-wrap: wrap;
 }
 
 .threat-topbar .section-header {
     margin-bottom: 0;
-}
-
-.threat-topbar .spot-btn {
-    width: auto;
-    flex-shrink: 0;
-    white-space: nowrap;
 }
 
 .threat-accordion {
@@ -1388,6 +1389,7 @@ a {
     color: var(--text-primary);
     font-family: var(--font-body);
     font-size: 0.95rem;
+    height: 360px;
 }
 
 .form-group input:focus,
@@ -1470,6 +1472,26 @@ a {
     font-size: 0.9rem;
     line-height: 1.5;
     color: var(--text-muted);
+}
+
+/* Resources page: 2-column grid (video left, cards right) */
+.resources-layout .resources-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.resources-layout .resources-cards-col .resource-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .resources-layout .resources-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ================== Background Utility Classes ================== */
@@ -1654,6 +1676,35 @@ a {
 
 .scenario-list details[open] summary {
     border-bottom: 1px solid var(--card-border);
+}
+
+/* Solution scenario card hover states */
+.scenario-list details {
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scenario-list details:hover {
+    border-color: var(--accent);
+    background: var(--card-elevated);
+    box-shadow: 0 4px 14px rgba(2, 16, 38, 0.3);
+}
+
+.scenario-list summary:hover h3,
+.scenario-list summary:hover span {
+    color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scenario-list details {
+        transition: none;
+    }
+}
+
+/* Solution page: align section header with accordion cards below */
+.action-guides .section-header {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .scenario-content {
@@ -1882,10 +1933,12 @@ a {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 12px;
-    padding: 0.95rem 1.05rem;
+    padding: 1.4rem 1.55rem;
     font-size: 0.9rem;
     line-height: 1.55;
     color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
 }
 
 .takeaways-list strong {
@@ -1948,4 +2001,22 @@ a {
     line-height: 1.45;
     color: var(--text-muted);
     opacity: 0.7;
+}
+
+.short-video-wrap {
+    width: 100%;
+    max-width: 810px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    background: rgba(3, 25, 58, 0.7);
+}
+
+.short-video-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
 }

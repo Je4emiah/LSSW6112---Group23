@@ -6,6 +6,166 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Threats & Real Examples | CyberSafe Campus</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .threat-deck {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 820px) {
+            .threat-deck {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .trap-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            padding: 1.25rem 1.45rem;
+            border-radius: 14px;
+            border: 1px solid rgba(34, 201, 204, 0.25);
+            background: rgba(3, 25, 58, 0.85);
+            transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .trap-card:hover {
+            border-color: rgba(34, 201, 204, 0.55);
+            box-shadow: 0 10px 24px rgba(1, 14, 34, 0.35);
+        }
+
+        .trap-card.is-revealed {
+            border-color: rgba(74, 222, 128, 0.5);
+            background: rgba(3, 28, 48, 0.92);
+        }
+
+        /* Title on left, clickable button on right */
+        .trap-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            cursor: pointer;
+        }
+
+        .trap-quote-box {
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            background: rgba(2, 16, 38, 0.78);
+            border-left: 3px solid rgba(34, 201, 204, 0.5);
+            font-style: italic;
+            font-size: 0.98rem;
+            line-height: 1.5;
+        }
+
+        /* Raised, unmistakable clickable button (red -> green) */
+        .trap-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 1.05rem;
+            border-radius: 999px;
+            border: 1px solid rgba(248, 113, 113, 0.85);
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.35), rgba(185, 28, 28, 0.28));
+            color: #fff1f2;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+            transition: background 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease,
+                box-shadow 0.25s ease,
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .trap-toggle-btn:hover {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.5), rgba(220, 38, 38, 0.42));
+            border-color: #fca5a5;
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.32);
+            transform: translateY(-1px);
+        }
+
+        .trap-toggle-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .trap-toggle-btn:focus-visible {
+            outline: 2px solid var(--accent, #22c9cc);
+            outline-offset: 2px;
+        }
+
+        /* Rotating chevron inside button */
+        .trap-btn-arrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .trap-card.is-revealed .trap-btn-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Revealed / Safe green state */
+        .trap-card.is-revealed .trap-toggle-btn {
+            border-color: rgba(74, 222, 128, 0.85);
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.38), rgba(21, 128, 61, 0.3));
+            color: #ecfdf5;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.22);
+        }
+
+        .trap-card.is-revealed .trap-toggle-btn:hover {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.5), rgba(22, 163, 74, 0.42));
+            border-color: #86efac;
+            box-shadow: 0 6px 16px rgba(34, 197, 94, 0.32);
+        }
+
+        /* Smooth expand/collapse */
+        .trap-clue-wrap {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.28s ease 0.06s,
+                transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+        }
+
+        .trap-card.is-revealed .trap-clue-wrap {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .trap-clue-inner {
+            overflow: hidden;
+        }
+
+        .trap-clue {
+            padding: 0.8rem 1rem;
+            border-radius: 9px;
+            background: rgba(34, 197, 94, 0.12);
+            border-left: 3px solid #4ade80;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #ecfdf5;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .trap-card,
+            .trap-toggle-btn,
+            .trap-clue-wrap,
+            .trap-clue {
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body data-next-href="resources.html">
@@ -16,169 +176,146 @@
     <div data-shared-nav></div>
 
     <main id="main-content" class="site-landing">
-        <section class="section-threat section-block" id="threats">
+        <section class="section-threat section-block" id="threats" style="margin-top: 2rem;">
             <div class="container">
                 <div class="threat-topbar">
                     <div class="section-header">
-                        <h2 class="cs-section-title">Threats &amp; Real Examples</h2>
+                        <h2 class="cs-section-title">Threats &amp; Examples</h2>
                         <p class="cs-lead-text">You can't beat a trap you don't see coming.</p>
                     </div>
                 </div>
 
-                <!-- Swap data-src to src on  when a pending WhatsApp screenshot is added -->
-                <div class="threat-accordion">
-                    <details class="threat-card" name="threat-accordion" data-threat-id="phishing" open>
-                        <summary class="threat-summary">
-                            <div class="threat-header">
-                                <div class="icon-circle" aria-hidden="true"></div>
-                                <h3 class="cs-card-title">Phishing Scams</h3>
-                            </div>
-                            <span class="accordion-chevron" aria-hidden="true"></span>
-                        </summary>
-                        <div class="threat-body">
-                            <div class="threat-copy">
-                                <p class="cs-body-text"><span class="cs-meta-text">Pattern:</span>Scammers impersonate universities or banks using urgent threats to steal login credentials.</p>
-                                <blockquote class="threat-quote">"URGENT: Your student portal expires today. Verify your password immediately at mmu-login-check.com."</blockquote>
-                            </div>
-                            <figure class="scam-shot">
-                                <img data-src="assets/images/whatsapp-phishing.jpg"
-                                    alt="WhatsApp phishing scam message impersonating university support with a fake student portal verification link">
-                                <figcaption class="shot-placeholder">
-                                    <span class="cs-meta-text">WhatsApp Example</span>
-                                    <span class="cs-card-title">Phishing Scam Chat</span>
-                                    <span class="cs-meta-text">Screenshot pending</span>
-                                </figcaption>
-                            </figure>
+                <div class="threat-deck">
+                    <article class="trap-card" data-threat-id="phishing">
+                        <div class="trap-card-header">
+                            <h3 class="cs-card-title">Phishing Scams</h3>
+                            <button type="button" class="trap-toggle-btn" aria-expanded="false">
+                                <span class="trap-btn-label">Spot the Red Flag</span>
+                                <span class="trap-btn-arrow" aria-hidden="true">▾</span>
+                            </button>
                         </div>
-                    </details>
+                        <div class="trap-quote-box">
+                            "URGENT: Your student portal expires today. Verify your password immediately at
+                            mmu-login-check.com."
+                        </div>
+                        <div class="trap-clue-wrap">
+                            <div class="trap-clue-inner">
+                                <div class="trap-clue">
+                                    <strong>Fake urgency + lookalike link:</strong> Official portals won't rush you via
+                                    random links—open your saved bookmark or official campus site directly.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <details class="threat-card" name="threat-accordion" data-threat-id="mule-accounts">
-                        <summary class="threat-summary">
-                            <div class="threat-header">
-                                <div class="icon-circle" aria-hidden="true"></div>
-                                <h3 class="cs-card-title">Mule Account Scams</h3>
-                            </div>
-                            <span class="accordion-chevron" aria-hidden="true"></span>
-                        </summary>
-                        <div class="threat-body">
-                            <div class="threat-copy">
-                                <p class="cs-body-text"><span class="cs-meta-text">Pattern:</span>Criminals pay students to rent bank accounts for moving stolen scam funds.</p>
-                                <blockquote class="threat-quote">"Earn RM1,500 fast! Just lend your bank account three days for business payments."</blockquote>
-                            </div>
-                            <figure class="scam-shot">
-                                <img data-src="assets/images/whatsapp-mule-account.jpg"
-                                    alt="WhatsApp mule account scam message offering RM1,500 to borrow a student bank account">
-                                <figcaption class="shot-placeholder">
-                                    <span class="cs-meta-text">WhatsApp Example</span>
-                                    <span class="cs-card-title">Mule Account Chat</span>
-                                    <span class="cs-meta-text">Screenshot pending</span>
-                                </figcaption>
-                            </figure>
+                    <article class="trap-card" data-threat-id="mule-accounts">
+                        <div class="trap-card-header">
+                            <h3 class="cs-card-title">Mule Account Scams</h3>
+                            <button type="button" class="trap-toggle-btn" aria-expanded="false">
+                                <span class="trap-btn-label">Spot the Red Flag</span>
+                                <span class="trap-btn-arrow" aria-hidden="true">▾</span>
+                            </button>
                         </div>
-                    </details>
+                        <div class="trap-quote-box">
+                            "Earn RM1,500 fast! Just lend your bank account three days for business payments."
+                        </div>
+                        <div class="trap-clue-wrap">
+                            <div class="trap-clue-inner">
+                                <div class="trap-clue">
+                                    <strong>Easy money to borrow your account:</strong> Real businesses don't move funds
+                                    through a student's personal account—your name stays attached to any traced scam
+                                    money.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <details class="threat-card" name="threat-accordion" data-threat-id="part-time-jobs">
-                        <summary class="threat-summary">
-                            <div class="threat-header">
-                                <div class="icon-circle" aria-hidden="true"></div>
-                                <h3 class="cs-card-title">Part-Time Job Scams</h3>
-                            </div>
-                            <span class="accordion-chevron" aria-hidden="true"></span>
-                        </summary>
-                        <div class="threat-body">
-                            <div class="threat-copy">
-                                <p class="cs-body-text"><span class="cs-meta-text">Pattern:</span>Fake recruiters promise easy daily payouts, then demand upfront deposits to unlock tasks.</p>
-                                <blockquote class="threat-quote">"Get RM300 daily liking TikTok videos! Deposit RM100 now to unlock VIP tasks."</blockquote>
-                            </div>
-                            <figure class="scam-shot">
-                                <img data-src="assets/images/whatsapp-job-scam.jpg"
-                                    alt="WhatsApp part-time job scam message promising RM300 daily and asking for a RM100 deposit">
-                                <figcaption class="shot-placeholder">
-                                    <span class="cs-meta-text">WhatsApp Example</span>
-                                    <span class="cs-card-title">Job Task Scam Chat</span>
-                                    <span class="cs-meta-text">Screenshot pending</span>
-                                </figcaption>
-                            </figure>
+                    <article class="trap-card" data-threat-id="part-time-jobs">
+                        <div class="trap-card-header">
+                            <h3 class="cs-card-title">Part-Time Job Scams</h3>
+                            <button type="button" class="trap-toggle-btn" aria-expanded="false">
+                                <span class="trap-btn-label">Spot the Red Flag</span>
+                                <span class="trap-btn-arrow" aria-hidden="true">▾</span>
+                            </button>
                         </div>
-                    </details>
+                        <div class="trap-quote-box">
+                            "Get RM300 daily liking TikTok videos! Deposit RM100 now to unlock VIP tasks."
+                        </div>
+                        <div class="trap-clue-wrap">
+                            <div class="trap-clue-inner">
+                                <div class="trap-clue">
+                                    <strong>Paying to get paid:</strong> Genuine jobs pay you for work—they never ask
+                                    for a deposit upfront to unlock higher-paying tasks.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <details class="threat-card" name="threat-accordion" data-threat-id="online-shopping">
-                        <summary class="threat-summary">
-                            <div class="threat-header">
-                                <div class="icon-circle" aria-hidden="true"></div>
-                                <h3 class="cs-card-title">Online Shopping Scams</h3>
-                            </div>
-                            <span class="accordion-chevron" aria-hidden="true"></span>
-                        </summary>
-                        <div class="threat-body">
-                            <div class="threat-copy">
-                                <p class="cs-body-text"><span class="cs-meta-text">Pattern:</span>Bogus social media sellers advertise steep discounts and push instant direct bank transfers.</p>
-                                <blockquote class="threat-quote">"Brand-new iPhone RM1,200 today only! Transfer via DuitNow now to reserve—no COD."</blockquote>
-                            </div>
-                            <figure class="scam-shot">
-                                <img data-src="assets/images/whatsapp-shopping-scam.jpg"
-                                    alt="WhatsApp online shopping scam chat pushing an urgent DuitNow transfer for a discounted iPhone">
-                                <figcaption class="shot-placeholder">
-                                    <span class="cs-meta-text">WhatsApp Example</span>
-                                    <span class="cs-card-title">Shopping Scam Chat</span>
-                                    <span class="cs-meta-text">Screenshot pending</span>
-                                </figcaption>
-                            </figure>
+                    <article class="trap-card" data-threat-id="online-shopping">
+                        <div class="trap-card-header">
+                            <h3 class="cs-card-title">Online Shopping Scams</h3>
+                            <button type="button" class="trap-toggle-btn" aria-expanded="false">
+                                <span class="trap-btn-label">Spot the Red Flag</span>
+                                <span class="trap-btn-arrow" aria-hidden="true">▾</span>
+                            </button>
                         </div>
-                    </details>
+                        <div class="trap-quote-box">
+                            "Brand-new iPhone RM1,200 today only! Transfer via DuitNow now to reserve—no COD."
+                        </div>
+                        <div class="trap-clue-wrap">
+                            <div class="trap-clue-inner">
+                                <div class="trap-clue">
+                                    <strong>Deep discount + rush transfer:</strong> Unrealistic prices paired with
+                                    pressure for an instant transfer and no buyer protection or verification are classic
+                                    bait.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <details class="threat-card" name="threat-accordion" data-threat-id="investment">
-                        <summary class="threat-summary">
-                            <div class="threat-header">
-                                <div class="icon-circle" aria-hidden="true"></div>
-                                <h3 class="cs-card-title">Investment Scams</h3>
-                            </div>
-                            <span class="accordion-chevron" aria-hidden="true"></span>
-                        </summary>
-                        <div class="threat-body">
-                            <div class="threat-copy">
-                                <p class="cs-body-text"><span class="cs-meta-text">Pattern:</span>Fraudulent chat groups promise guaranteed high returns, then charge fake fees before withdrawals.</p>
-                                <blockquote class="threat-quote">"Guaranteed 30% profit in seven days! Pay RM200 clearance fee now to withdraw."</blockquote>
-                            </div>
-                            <figure class="scam-shot">
-                                <img data-src="assets/images/whatsapp-investment-scam.jpg"
-                                    alt="WhatsApp investment group scam message promising 30 percent weekly profit and demanding a withdrawal fee">
-                                <figcaption class="shot-placeholder">
-                                    <span class="cs-meta-text">WhatsApp Example</span>
-                                    <span class="cs-card-title">Investment Scam Chat</span>
-                                    <span class="cs-meta-text">Screenshot pending</span>
-                                </figcaption>
-                            </figure>
+                    <article class="trap-card" data-threat-id="investment">
+                        <div class="trap-card-header">
+                            <h3 class="cs-card-title">Investment Scams</h3>
+                            <button type="button" class="trap-toggle-btn" aria-expanded="false">
+                                <span class="trap-btn-label">Spot the Red Flag</span>
+                                <span class="trap-btn-arrow" aria-hidden="true">▾</span>
+                            </button>
                         </div>
-                    </details>
+                        <div class="trap-quote-box">
+                            "Guaranteed 30% profit in seven days! Pay RM200 clearance fee now to withdraw."
+                        </div>
+                        <div class="trap-clue-wrap">
+                            <div class="trap-clue-inner">
+                                <div class="trap-clue">
+                                    <strong>"Guaranteed" returns + withdrawal fee:</strong> No legitimate investment
+                                    guarantees fast high profits, and you shouldn't have to pay extra fees just to
+                                    withdraw your own funds.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <details class="threat-card" name="threat-accordion" data-threat-id="love">
-                        <summary class="threat-summary">
-                            <div class="threat-header">
-                                <div class="icon-circle" aria-hidden="true"></div>
-                                <h3 class="cs-card-title">Love Scams</h3>
-                            </div>
-                            <span class="accordion-chevron" aria-hidden="true"></span>
-                        </summary>
-                        <div class="threat-body">
-                            <div class="threat-copy">
-                                <p class="cs-body-text"><span class="cs-meta-text">Pattern:</span>Scammers build fast online romance using fake profiles, then invent urgent cash emergencies.</p>
-                                <blockquote class="threat-quote">"I'm stuck overseas and my card failed—please transfer RM800 urgently for hospital bills."</blockquote>
-                            </div>
-                            <figure class="scam-shot">
-                                <img data-src="assets/images/whatsapp-love-scam.jpg"
-                                    alt="WhatsApp love scam message claiming an overseas emergency and requesting an urgent RM800 transfer">
-                                <figcaption class="shot-placeholder">
-                                    <span class="cs-meta-text">WhatsApp Example</span>
-                                    <span class="cs-card-title">Love Scam Chat</span>
-                                    <span class="cs-meta-text">Screenshot pending</span>
-                                </figcaption>
-                            </figure>
+                    <article class="trap-card" data-threat-id="love">
+                        <div class="trap-card-header">
+                            <h3 class="cs-card-title">Love Scams</h3>
+                            <button type="button" class="trap-toggle-btn" aria-expanded="false">
+                                <span class="trap-btn-label">Spot the Red Flag</span>
+                                <span class="trap-btn-arrow" aria-hidden="true">▾</span>
+                            </button>
                         </div>
-                    </details>
+                        <div class="trap-quote-box">
+                            "I'm stuck overseas and my card failed—please transfer RM800 urgently for hospital bills."
+                        </div>
+                        <div class="trap-clue-wrap">
+                            <div class="trap-clue-inner">
+                                <div class="trap-clue">
+                                    <strong>Emotional urgency + money request:</strong> Scammers build trust quickly and
+                                    create sudden emergencies—pause and verify independently before sending money.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-
-                <p class="stay-curious-cue">Stay Curious!</p>
             </div>
         </section>
     </main>
@@ -186,6 +323,67 @@
     <div data-shared-footer></div>
 
     <script src="js/layout.js"></script>
+    <script>
+        (function () {
+            var audioCtx = null;
+
+            function getAudioContext() {
+                var Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return null;
+                if (!audioCtx) {
+                    audioCtx = new Ctx();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume().catch(function () { });
+                }
+                return audioCtx;
+            }
+
+            function playSpotSfx(isSpotted) {
+                var ctx = getAudioContext();
+                if (!ctx) return;
+
+                var now = ctx.currentTime;
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+
+                osc.type = "sine";
+                if (isSpotted) {
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+                } else {
+                    osc.frequency.setValueAtTime(720, now);
+                    osc.frequency.exponentialRampToValueAtTime(440, now + 0.09);
+                }
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.12);
+            }
+
+            document.querySelectorAll(".trap-card").forEach(function (card) {
+                var header = card.querySelector(".trap-card-header");
+                var btn = card.querySelector(".trap-toggle-btn");
+                var label = card.querySelector(".trap-btn-label");
+                if (!header || !btn || !label) return;
+
+                function toggleCard() {
+                    var opened = card.classList.toggle("is-revealed");
+                    btn.setAttribute("aria-expanded", opened ? "true" : "false");
+                    label.textContent = opened ? "Red Flag Spotted" : "Spot the Red Flag";
+                    playSpotSfx(opened);
+                }
+
+                header.addEventListener("click", toggleCard);
+            });
+        })();
+    </script>
 </body>
 
 </html>

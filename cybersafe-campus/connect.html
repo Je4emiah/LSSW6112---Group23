@@ -16,65 +16,18 @@
     <div data-shared-nav></div>
 
     <main id="main-content">
-        <!-- Hero Section -->
-        <section class="hero-section">
-            <div class="container">
-                <div class="section-header">
-                    <h1 class="cs-page-title">
-                        <span class="highlight-text">Stay</span>
-                        <span class="highlight-text">Involved</span>
-                    </h1>
-                    <p class="cs-lead-text">
-                        Recent campaign updates, survey results, and social posts.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Recent Posts & Survey Section -->
-        <section class="recent-posts section-block bg-secondary">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="cs-section-title">Recent Posts &amp; Campus Survey</h2>
-                    <p class="cs-lead-text">Campaign updates and survey results</p>
-                </div>
-
-                <div class="live-stats">
-                    <div class="stat-box">
-                        <span class="cs-meta-text" id="quiz-count">0</span>
-                        <span class="cs-meta-text">Quiz Takers</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="cs-meta-text" id="quiz-complete">0</span>
-                        <span class="cs-meta-text">Quiz Completed</span>
-                    </div>
-                </div>
-
-                <div class="feed-list">
-                    <div class="feed-item">
-                        <span class="cs-body-text">Post: Fake part-time HR task scam breakdown</span>
-                        <span class="feed-right">
-                            <span class="cs-meta-text">2026-12-18</span>
-                            <a class="pop-link" href="#" aria-label="Open post">↗</a>
-                        </span>
-                    </div>
-                    <div class="feed-item">
-                        <span class="cs-body-text">Post: RM2,900 cashback WhatsApp bait alert</span>
-                        <span class="feed-right">
-                            <span class="cs-meta-text">2026-12-12</span>
-                            <a class="pop-link" href="#" aria-label="Open post">↗</a>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Feedback Form (no personal data collected) -->
-        <section class="feedback-section bg-primary">
+        <section class="feedback-section bg-primary" style="margin-top: 2rem;">
             <div class="container">
                 <div class="section-header">
                     <h2 class="cs-section-title">Your Feedback</h2>
-                    <p class="cs-lead-text">Help us improve CyberSafe Campus</p>
+                    <p class="cs-lead-text">We would like to hear from you!</p>
+                </div>
+
+                <div class="form-group">
+                    <p class="cs-lead-text">Drop a message here! What's on your mind?</p>
+                    <textarea id="feedback-message" name="feedback-message" rows="4"
+                        placeholder="Fr, scams barely look like an obvious cartoon villain no more, usually they just catch you when you're tired or in a rush, some are just greedy but you know... Anyway, I'd love to give a big thanks to CyberSafe Campus for putting practical examples and quick checks in one clean spot. Keep it UP!"></textarea>
                 </div>
 
                 <div class="rating-group">
@@ -90,15 +43,11 @@
                     </fieldset>
                 </div>
 
-                <div class="form-group">
-                    <label for="feedback-message">Your message</label>
-                    <textarea id="feedback-message" name="feedback-message" rows="4" placeholder="What did you like or how can we improve?"></textarea>
-                </div>
-
                 <button type="button" class="btn-primary submit-feedback" id="submit-feedback">Send Feedback</button>
                 <p id="feedback-thankyou" class="thankyou" style="display:none;">Thank you for your feedback!</p>
             </div>
         </section>
+
     </main>
 
     <div data-shared-footer></div>

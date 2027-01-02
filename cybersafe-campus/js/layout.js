@@ -93,20 +93,9 @@
     }
 
     /**
-     * Keep a footer copyright year current when the markup opts in with
-     * `data-footer-year` on the year element.
-     *
-     * TODO: change the footer copy in the HTML to something like
-     * <span data-footer-year>2026</span> to enable this automatically.
+     * Shared nav HTML used as fallback when fetch() is not available
+     * (e.g., opening HTML files directly with file:// protocol).
      */
-    function updateFooterYear() {
-        var yearElement = document.querySelector("[data-footer-year]");
-        if (!yearElement) {
-            return;
-        }
-        yearElement.textContent = String(new Date().getFullYear());
-    }
-
     /**
      * Shared nav HTML used as fallback when fetch() is not available
      * (e.g., opening HTML files directly with file:// protocol).
@@ -186,13 +175,16 @@
         }
 
         var navHtml = null;
-        try {
-            var response = await fetch("components/nav.html");
-            if (response.ok) {
-                navHtml = await response.text();
+        // Skip fetch on file:// protocol (CORS-blocked), use fallback HTML directly.
+        if (location.protocol !== "file:") {
+            try {
+                var response = await fetch("components/nav.html");
+                if (response.ok) {
+                    navHtml = await response.text();
+                }
+            } catch (error) {
+                // Fallback for offline access
             }
-        } catch (error) {
-            // Fallback for file:// or offline access
         }
 
         if (!navHtml) {
@@ -211,61 +203,66 @@
     /**
      * Run all layout helpers. Safe to call more than once.
      */
-    var NEXT_BUTTON_HTML = [
-    '<a id="next-float" class="next-float" href="#" aria-label="Go to next page">Next →</a>'
+    var FLOATING_NEXT_BTN_HTML = [
+    '<a id="floatingNextBtn" class="floating-next-btn" href="#" aria-label="Go to next page">Next →</a>'
 ].join("");
 
-function mountNextButton() {
+function initFloatingNextButton() {
     var body = document.body;
     var nextHref = body.getAttribute("data-next-href");
-    if (!nextHref) {
-        return; // final page – no Next button
+    var prevHref = body.getAttribute("data-prev-href");
+
+    if (!nextHref && !prevHref) {
+        return;
     }
 
-    var existing = document.getElementById("next-float");
-    if (!existing) {
-        var btn = document.createElement("a");
-        btn.id = "next-float";
-        btn.className = "next-float";
-        btn.href = nextHref;
-        btn.setAttribute("aria-label", "Go to next page");
-        btn.textContent = "Next →";
-        document.body.appendChild(btn);
+    var group = document.getElementById("floatingNavGroup");
+    if (!group) {
+        group = document.createElement("div");
+        group.id = "floatingNavGroup";
+        group.className = "floating-nav-group";
+        body.appendChild(group);
     }
 
-    var btn = document.getElementById("next-float");
-    if (btn.getAttribute("href") !== nextHref) {
-        btn.setAttribute("href", nextHref);
-    }
-
-    function updateVisibility() {
-        if (document.documentElement.scrollHeight <= window.innerHeight + 10) {
-            btn.classList.add("is-visible");
-            return;
+    if (prevHref) {
+        var backBtn = document.getElementById("floatingBackBtn");
+        if (!backBtn) {
+            backBtn = document.createElement("a");
+            backBtn.id = "floatingBackBtn";
+            backBtn.className = "floating-next-btn floating-back-btn";
+            backBtn.setAttribute("aria-label", "Go to previous page");
+            backBtn.textContent = "← Back";
+            group.appendChild(backBtn);
         }
-        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        var scrollHeight = document.documentElement.scrollHeight;
-        var clientHeight = document.documentElement.clientHeight;
-        var nearBottom = scrollTop + clientHeight >= scrollHeight - 120;
-
-        if (nearBottom) {
-            btn.classList.add("is-visible");
-        } else {
-            btn.classList.remove("is-visible");
+        if (backBtn.getAttribute("href") !== prevHref) {
+            backBtn.setAttribute("href", prevHref);
         }
     }
 
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    updateVisibility();
+    if (nextHref) {
+        var nextBtn = document.getElementById("floatingNextBtn");
+        if (!nextBtn) {
+            nextBtn = document.createElement("a");
+            nextBtn.id = "floatingNextBtn";
+            nextBtn.className = "floating-next-btn";
+            nextBtn.setAttribute("aria-label", "Go to next page");
+            nextBtn.textContent = "Next →";
+            group.appendChild(nextBtn);
+        }
+        if (nextBtn.getAttribute("href") !== nextHref) {
+            nextBtn.setAttribute("href", nextHref);
+        }
+    }
 }
 
 async function initLayout() {
-    markActiveNavLink();
-    markScrollableNav();
-    updateFooterYear();
-    await mountSharedLayout();
-    await mountSharedFooter();
-    mountNextButton();
+    try { markActiveNavLink(); } catch (e) {}
+    try { markScrollableNav(); } catch (e) {}
+    try { updateFooterYear(); } catch (e) {}
+    try { await mountSharedLayout(); } catch (e) {}
+    try { await mountSharedFooter(); } catch (e) {}
+    // Floating Next button must always run, even if nav/footer mounting fails.
+    try { initFloatingNextButton(); } catch (e) {}
 }
 
     if (document.readyState === "loading") {
@@ -348,6 +345,21 @@ var FALLBACK_FOOTER_HTML = [
     '</footer>'
 ].join("\n");
 
+/**
+ * Keep a footer copyright year current when the markup opts in with
+ * `data-footer-year` on the year element.
+ *
+ * TODO: change the footer copy in the HTML to something like
+ * <span data-footer-year>2026</span> to enable this automatically.
+ */
+function updateFooterYear() {
+    var yearElement = document.querySelector("[data-footer-year]");
+    if (!yearElement) {
+        return;
+    }
+    yearElement.textContent = String(new Date().getFullYear());
+}
+
 async function mountSharedFooter() {
     var containers = document.querySelectorAll("[data-shared-footer]");
     if (!containers.length) {
@@ -355,13 +367,16 @@ async function mountSharedFooter() {
     }
 
     var footerHtml = null;
-    try {
-        var response = await fetch("components/footer.html");
-        if (response.ok) {
-            footerHtml = await response.text();
+    // Skip fetch on file:// protocol (CORS-blocked), use fallback HTML directly.
+    if (location.protocol !== "file:") {
+        try {
+            var response = await fetch("components/footer.html");
+            if (response.ok) {
+                footerHtml = await response.text();
+            }
+        } catch (error) {
+            // Fallback for offline access
         }
-    } catch (error) {
-        // Fallback for file:// or offline access
     }
 
     if (!footerHtml) {

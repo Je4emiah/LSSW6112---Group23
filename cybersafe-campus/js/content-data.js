@@ -109,7 +109,7 @@ const SAFETY_TIPS = [
 ];
 
 /* ---------------------------------------------------------------------------
- * Action guides (mirrors what2do.html)
+ * Action guides (mirrors solution.html)
  * ------------------------------------------------------------------------ */
 const ACTION_GUIDES = [
     {
@@ -164,7 +164,7 @@ const ACTION_GUIDES = [
 ];
 
 /* ---------------------------------------------------------------------------
- * Official resources (mirrors the Resources banner in what2do.html)
+ * Official resources (mirrors solution.html)
  * ------------------------------------------------------------------------ */
 const OFFICIAL_RESOURCES = [
     {
@@ -206,7 +206,8 @@ const QUIZ_DATA = [
     {
         id: 1,
         topic: "phishing",
-        question: "You receive an SMS claiming your university account will be suspended unless you verify your details via a link. What should you do?",
+        context: "You receive an SMS claiming your university account will be suspended unless you verify your details via a link.",
+        question: "What should you do?",
         options: {
             A: "Click the link immediately to verify your password",
             B: "Never tap suspicious links; verify directly through the official university app or website",
@@ -219,7 +220,8 @@ const QUIZ_DATA = [
     {
         id: 2,
         topic: "mule-accounts",
-        question: "A stranger offers easy money if you let them rent or use your bank account to transfer funds. What risk is this?",
+        context: "A stranger offers easy money if you let them rent or use your bank account to transfer funds.",
+        question: "What risk is this?",
         options: {
             A: "A legitimate part-time banking internship",
             B: "A Mule Account Scam that can get your account frozen and lead to legal trouble",
@@ -232,7 +234,8 @@ const QUIZ_DATA = [
     {
         id: 3,
         topic: "part-time-jobs",
-        question: "A WhatsApp recruiter promises RM300 daily for liking videos, then asks you to deposit RM100 to unlock a higher-paying task. What red flag is this?",
+        context: "A WhatsApp recruiter promises RM300 daily for liking videos, then asks you to deposit RM100 to unlock a higher-paying task.",
+        question: "Which red flag this is?",
         options: {
             A: "A legitimate part-time job with a training fee refund",
             B: "A standard remote internship onboarding step",
@@ -245,7 +248,8 @@ const QUIZ_DATA = [
     {
         id: 4,
         topic: "online-shopping",
-        question: "Before paying an online seller or accepting an online part-time job offer, what is the safest step?",
+        context: "You're about to pay an online seller or accept an online part-time job offer.",
+        question: "What is the safest step?",
         options: {
             A: "Transfer a deposit first to lock in the offer",
             B: "Check the legitimacy of the seller or job offer before transferring any money",
@@ -258,7 +262,8 @@ const QUIZ_DATA = [
     {
         id: 5,
         topic: "otp-mfa",
-        question: "Which habit best stops account takeovers across your student email, banking, and social apps?",
+        context: "You want to protect your student email, banking, and social app accounts from takeover.",
+        question: "Which habit best stops account takeovers?",
         options: {
             A: "Using the same easy-to-remember password everywhere",
             B: "Writing all your passwords in a public note",
@@ -315,7 +320,10 @@ function initQuiz() {
         const currentQuestion = QUIZ_DATA[index];
         const picked = userAnswers[index];
 
-        questionTitle.textContent = currentQuestion.question;
+        const contextEl = document.getElementById("questionContext");
+        const titleEl = document.getElementById("questionTitle");
+        if (contextEl) contextEl.textContent = currentQuestion.context;
+        if (titleEl) titleEl.textContent = currentQuestion.question;
 
         // Render option cards.
         optionsGroup.innerHTML = "";
