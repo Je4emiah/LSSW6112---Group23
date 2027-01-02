@@ -16,13 +16,13 @@
         {
             image: "assets/images/post1.jpg",
             alt: "How to create strong passwords infographic from @cybersafe_fc23",
-            url: "https://www.instagram.com/cybersafe_fc23/",
+            url: "https://www.instagram.com/p/Dhpnr4MFc6-/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
             cta: "View Post ↗"
         },
         {
             image: "assets/images/post2.jpg",
             alt: "Spot fake university portal SMS from @cybersafe_fc23",
-            url: "https://www.instagram.com/cybersafe_fc23/",
+            url: "https://www.instagram.com/p/DhpmigmFsSo/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
             cta: "View Post ↗"
         }
     ];
