@@ -35,6 +35,7 @@
                             <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
                         </div>
                     </fieldset>
+                    <p id="feedback-hint" class="feedback-hint" role="alert" hidden>Please select a star rating before sending your feedback.</p>
                 </div>
 
                 <div class="form-group">
@@ -44,10 +45,10 @@
                 </div>
 
                 <button type="button" class="btn-primary submit-feedback" id="submit-feedback">Send</button>
-                <p id="feedback-thankyou" class="thankyou"></p>
+                <p id="feedback-thankyou" class="thankyou" role="status" aria-live="polite">Thank you for your feedback!</p>
             </div>
 
-            <a href="#social-updates" class="learn-more-scroll">Learn more</a>
+            <a href="#social-updates" class="learn-more-scroll">Check this out!</a>
         </section>
 
         <!-- Our Social Media Updates (Jieden's feature - kept) -->

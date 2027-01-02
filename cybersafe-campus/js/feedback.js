@@ -16,12 +16,26 @@
     var messageEl = document.getElementById("feedback-message");
     var submitBtn = document.getElementById("submit-feedback");
     var thankyouEl = document.getElementById("feedback-thankyou");
+    var hintEl = document.getElementById("feedback-hint");
 
     var selectedRating = null;
+
+    function showHint(text) {
+        if (!hintEl) return;
+        hintEl.textContent = text;
+        hintEl.hidden = false;
+    }
+
+    function clearHint() {
+        if (!hintEl) return;
+        hintEl.hidden = true;
+        hintEl.textContent = "";
+    }
 
     ratingInputs.forEach(function (input) {
         input.addEventListener("change", function () {
             selectedRating = parseInt(this.value, 10);
+            clearHint();
         });
     });
 
@@ -29,8 +43,12 @@
         var message = messageEl ? messageEl.value.trim() : "";
 
         if (!selectedRating) {
+            // Give visible, screen-reader-announced feedback instead of a silent no-op
+            showHint("Please select a star rating before sending your feedback.");
             return;
         }
+
+        clearHint();
 
         // Track via CyberSafeTrack -> GA4 (gtag.js)
         if (window.CyberSafeTrack) {

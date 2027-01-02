@@ -1024,8 +1024,9 @@ a {
 
 .stars {
     display: flex;
+    flex-direction: row-reverse;
     gap: 0.35rem;
-    justify-content: flex-start;
+    justify-content: flex-end;
 }
 .stars input {
     display: none;
@@ -1050,6 +1051,14 @@ a {
     margin-top: 1rem;
     font-weight: 600;
     color: var(--accent);
+}
+
+/* Inline validation hint for the star rating (revealed by feedback.js) */
+.feedback-hint {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--amber);
 }
 
 /* ================== Solution Page Scenario List ================== */
@@ -1626,6 +1635,7 @@ a {
     font-size: 0.95rem;
     line-height: 1.5;
     color: #ecfdf5;
+    padding-left: 2rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

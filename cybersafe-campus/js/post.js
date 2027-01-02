@@ -8,19 +8,19 @@
                 "assets/images/banner-mid.jpg",
                 "assets/images/banner-right.jpg"
             ],
-            alt: "Three-part campus scam awareness banner from @cybersafe_fc23",
-            url: "https://www.instagram.com/cybersafe_fc23/",
+            alt: "🛡️ Welcome to CYBERSAFE! Stay Smart. Stay Secure. 🔒",
+            url: "https://www.instagram.com/p/DheZgQkK7_h/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
             cta: "View Banner ↗",
             spanRow: true
         },
         {
-            image: "assets/images/strong-passwords.jpg",
+            image: "assets/images/post1.jpg",
             alt: "How to create strong passwords infographic from @cybersafe_fc23",
             url: "https://www.instagram.com/cybersafe_fc23/",
             cta: "View Post ↗"
         },
         {
-            image: "assets/images/post1.jpg",
+            image: "assets/images/post2.jpg",
             alt: "Spot fake university portal SMS from @cybersafe_fc23",
             url: "https://www.instagram.com/cybersafe_fc23/",
             cta: "View Post ↗"
